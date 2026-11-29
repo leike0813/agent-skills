@@ -2674,13 +2674,26 @@ def _detect_reference_block_suspicions(
         elif len(proposed_entries) > 1 and not all(REFERENCE_ENTRY_START_RE.match(entry.strip()) for entry in proposed_entries):
             reasons.append("single line contains multiple strong reference starts")
             suspicion_kind = "grouped_entries_in_single_line"
+        elif (
+            index + 1 < len(blocks)
+            and _ends_with_reference_tail(source_text)
+            and _reference_continuation_kind(str(blocks[index + 1]["source_text"])) == "url"
+        ):
+            member_block_indexes.append(int(blocks[index + 1]["block_index"]))
+            reasons.append("URL continuation belongs to the preceding reference")
+            suspicion_kind = "possible_multiline_entry"
         elif not _ends_with_reference_tail(source_text):
             cursor = index + 1
             continuation_found = False
             while cursor < len(blocks):
                 next_block = blocks[cursor]
                 next_source_text = str(next_block.get("source_text", ""))
-                if _looks_like_reference_entry_start(next_source_text):
+                author_continuation = (
+                    cursor == index + 1
+                    and source_text.rstrip().endswith(",")
+                    and _reference_continuation_kind(source_text) == "author"
+                )
+                if _looks_like_reference_entry_start(next_source_text) and not author_continuation:
                     break
                 continuation_found = True
                 member_block_indexes.append(int(next_block["block_index"]))
@@ -4223,7 +4236,19 @@ def _reference_quality_is_publication_metadata_only(normalized_title: str, conte
     return bool(content_tokens) and all(token in metadata_tokens for token in content_tokens)
 
 
-def _reference_quality_is_author_only(title: str, normalized_title: str, authors: list[str]) -> bool:
+def _reference_continuation_kind(text: str) -> str | None:
+    text = text.strip().rstrip(",;")
+    if re.fullmatch(r"(?:URL\s+)?https?://\S+", text, re.IGNORECASE):
+        return "url"
+    initial = r"(?:[A-Z]\.\s*)+"
+    name = r"[^\W\d_][^\W\d_’'\-]*"
+    author = rf"(?:{initial}{name}|{name},\s*{initial}|{initial})"
+    if re.fullmatch(rf"{author}(?:(?:,\s*(?:and\s+)?|;\s*|\s+(?:and|&)\s+){author})*", text):
+        return "author"
+    return None
+
+
+def _reference_quality_is_author_only(title: str, normalized_title: str, authors: list[str], raw: str) -> bool:
     if not authors:
         return False
     author_tokens: set[str] = set()
@@ -4231,11 +4256,16 @@ def _reference_quality_is_author_only(title: str, normalized_title: str, authors
         author_tokens.update(_reference_quality_content_tokens(_normalize_reference_quality_title(author)))
     title_tokens = set(_reference_quality_content_tokens(normalized_title))
     if title_tokens and title_tokens.issubset(author_tokens):
+        source, _, _ = _strip_reference_prefixes(raw)
+        fields = re.split(r"\.\s+", source, maxsplit=2)
+        if len(fields) >= 2 and (
+            _normalize_reference_quality_title(fields[0])
+            in {_normalize_reference_quality_title(author) for author in authors}
+            and _normalize_reference_quality_title(fields[1]) == normalized_title
+        ):
+            return False
         return True
-    stripped = title.strip()
-    if len(stripped) <= 80 and re.fullmatch(r"[A-Z][A-Za-z'`-]+(?:,\s*[A-Z](?:\.)?)*(?:\s+(?:and|&)\s+[A-Z][A-Za-z'`-]+(?:,\s*[A-Z](?:\.)?)*)?", stripped):
-        return True
-    return False
+    return _reference_continuation_kind(title) == "author"
 
 
 def _reference_quality_has_bibliographic_suffix(title: str, normalized_title: str, content_tokens: list[str]) -> bool:
@@ -4280,7 +4310,7 @@ def _classify_reference_quality(item: dict[str, Any]) -> list[dict[str, Any]]:
             reasons.append((REFERENCE_QUALITY_HARD_BLOCK, "bare_identifier_or_url_title", "title"))
         if _reference_quality_is_publication_metadata_only(normalized_title, content_tokens):
             reasons.append((REFERENCE_QUALITY_HARD_BLOCK, "publication_metadata_only_title", "title"))
-        if _reference_quality_is_author_only(title, normalized_title, authors):
+        if _reference_quality_is_author_only(title, normalized_title, authors, raw):
             reasons.append((REFERENCE_QUALITY_HARD_BLOCK, "author_only_title", "title"))
         if not content_tokens and not is_placeholder_title:
             reasons.append((REFERENCE_QUALITY_HARD_BLOCK, "no_usable_title_tokens", "title"))
@@ -5740,6 +5770,35 @@ def _reference_review_generation_id(suspect_blocks: list[dict[str, Any]]) -> str
     return f"review-{zlib.crc32(basis.encode('utf-8')) & 0xFFFFFFFF:08x}"
 
 
+def reference_split_repair_workset(connection, issues: list[dict[str, Any]]) -> dict[str, Any] | None:
+    blocked = {int(issue["entry_index"]) for issue in issues if issue["severity"] == "hard_block"}
+    if not blocked:
+        return None
+    fragments = [
+        _normalize_reference_entry_text(str(entry["raw"]))
+        for entry in fetch_reference_entries(connection)
+        if int(entry["entry_index"]) in blocked and _reference_continuation_kind(str(entry["raw"]))
+    ]
+    if not fragments:
+        return None
+    source = fetch_source_document(connection, "normalized_source")
+    scope = fetch_section_scope(connection, "references_scope")
+    if source is None or scope is None:
+        return None
+    prepared = _prepare_reference_workset_state(
+        lines=str(source["content"]).splitlines(),
+        scope=_db_scope_to_scope(scope),
+    )
+    suspects = prepared["suspect_blocks"]
+    if not any(
+        fragment in block["source_text"]
+        for fragment in fragments
+        for block in suspects
+    ):
+        return None
+    return {**prepared, "review_generation_id": _reference_review_generation_id(suspects)}
+
+
 def _handle_persist_reference_entry_splits(args: argparse.Namespace) -> int:
     db_path = Path(args.db_path).expanduser().resolve() if args.db_path else default_db_path().resolve()
     payload = _read_json_payload(args.payload_file)
@@ -5860,7 +5919,12 @@ def _handle_persist_reference_entry_splits(args: argparse.Namespace) -> int:
                 print(json.dumps({"error": {"code": "reference_entry_splitting_failed", "message": message}}, ensure_ascii=False))
                 return 2
             suspect_block = suspect_by_index[normalized_block_index]
-            if suspect_block.get("suspicion_kind") == "grouped_entries_in_single_line" and len(reviewed_entries) < 2:
+            complete_proposals = sum(
+                _looks_like_reference_entry_start(entry) and _ends_with_reference_tail(entry)
+                and not _reference_continuation_kind(entry)
+                for entry in suspect_block["proposed_entries"]
+            )
+            if suspect_block.get("suspicion_kind") == "grouped_entries_in_single_line" and complete_proposals > 1 and len(reviewed_entries) < 2:
                 message = "grouped reference block must be split into multiple reviewed entries"
                 set_runtime_error(connection, "reference_entry_splitting_failed", message, "stage_5_references")
                 connection.commit()
@@ -5877,6 +5941,26 @@ def _handle_persist_reference_entry_splits(args: argparse.Namespace) -> int:
                     )
                 )
                 return 2
+            if len(reviewed_entries) > 1 and any(
+                _ends_with_reference_tail(entry) and not _reference_continuation_kind(entry)
+                for entry in reviewed_entries
+            ):
+                fragments = [
+                    {"position": position, "kind": kind}
+                    for position, entry in enumerate(reviewed_entries)
+                    if (kind := _reference_continuation_kind(entry))
+                    and (kind != "url" or position > 0)
+                ]
+                if fragments:
+                    print(json.dumps({
+                        "error": {
+                            "code": "reference_split_review_invalid",
+                            "message": "Join reference continuation fragments to their source entries.",
+                            "details": {"block_key": f"block-{normalized_block_index}", "fragments": fragments},
+                        },
+                        "review_generation_id": review_generation_id,
+                    }, ensure_ascii=False))
+                    return 2
             reviewed_joined_text = " ".join(reviewed_entries)
             conservation_report = _reference_split_conservation_report(str(suspect_block["source_text"]), reviewed_joined_text)
             conservation_reports.append(
@@ -6011,6 +6095,7 @@ def _handle_persist_reference_entry_splits(args: argparse.Namespace) -> int:
         file_quality = dict(prepared["file_quality"])
         file_quality_low = bool(prepared["file_quality_low"])
         _replace_reference_workset(connection, entries=normalized_entries, candidates=candidates, batches=batches)
+        resolve_reference_quality_issues(connection)
         store_reference_preprocess_quality(connection, file_quality)
         for warning in prepared["warnings"]:
             add_runtime_warning_once(connection, warning)
@@ -6035,6 +6120,10 @@ def _handle_persist_reference_entry_splits(args: argparse.Namespace) -> int:
                 "stored_reference_entries": len(normalized_entries),
                 "file_quality_low": file_quality_low,
                 "triggered_signals": list(file_quality.get("triggered_signals", [])),
+                **(
+                    {"recovered_review_generation_id": review_generation_id}
+                    if getattr(args, "recovery", False) else {}
+                ),
             },
         )
         connection.commit()

@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .algorithm_adapter import call_algorithm_handler, reference_hard_quality_reason_codes
+from .algorithm_adapter import call_algorithm_handler, reference_hard_quality_reason_codes, reference_split_repair_workset
 from . import agent_work
 from . import runtime_db
 from . import reference_api
@@ -828,10 +828,11 @@ def _read_workset_from_prepare_payload(payload: dict[str, Any]) -> dict[str, Any
     return json.loads(Path(workset_path).read_text(encoding="utf-8")) if workset_path else {"entries": []}
 
 
-def enrich_reference_workset_payload(payload: dict[str, Any]) -> dict[str, Any]:
+def enrich_reference_workset_payload(payload: dict[str, Any], *, workset: dict[str, Any] | None = None) -> dict[str, Any]:
     if not payload.get("error"):
         db_path = Path(str(payload.get("db_path", ""))).expanduser().resolve()
-        workset = _read_workset_from_prepare_payload(payload)
+        if workset is None:
+            workset = _read_workset_from_prepare_payload(payload)
         packages = _reference_packages(_unresolved_reference_workset(db_path, workset))
         split_packages = _split_review_packages(
             workset,
@@ -868,6 +869,84 @@ def enrich_reference_workset_payload(payload: dict[str, Any]) -> dict[str, Any]:
             }
         )
     return payload
+
+
+def reference_quality_repair(connection: Any) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    issues = runtime_db.fetch_active_reference_quality_issues(connection)
+    if not issues:
+        return None, None
+    state = runtime_db.fetch_workflow_state(connection) or {}
+    hard_block = any(issue["severity"] == "hard_block" for issue in issues)
+    split = (
+        reference_split_repair_workset(connection, issues)
+        if hard_block and state.get("current_stage") == "stage_5_references"
+        else None
+    )
+    repair_kind = "split_reviews" if split else "reference_reviews"
+    instruction = (
+        "Run persist_references without a payload to obtain the source split review packages."
+        if split else "Correct the listed references and resubmit reference_reviews through persist_references."
+    )
+    if not hard_block:
+        instruction = "Review reference warnings and correct rows when the source supports a correction."
+    return {
+        "kind": "stage5_reference_quality",
+        "severity": "hard_block" if hard_block else "warning",
+        "repair_kind": repair_kind,
+        "instruction": instruction,
+        "issues": issues,
+    }, split
+
+
+def split_review_payload_shape(generation_id: str) -> dict[str, Any]:
+    return {
+        "review_generation_id": generation_id,
+        "split_reviews": [{
+            "block_key": "block key from the split review package",
+            "action": "keep or replace_with_corrected_reference_texts",
+            "corrected_reference_texts": ["required for replace_with_corrected_reference_texts"],
+        }],
+    }
+
+
+def prepare_reference_submission(db_path: Path) -> tuple[dict[str, Any], int]:
+    with runtime_db.connect_db(db_path) as connection:
+        directives, split = reference_quality_repair(connection)
+        receipt = runtime_db.fetch_action_receipts(connection).get("persist_reference_entry_splits", {})
+        recovered_core_pending = (
+            receipt.get("metadata", {}).get("recovered_review_generation_id")
+            and not runtime_db.has_action_receipt(connection, "persist_references")
+        )
+    result = {"db_path": str(db_path), "next_action": "persist_references", "error": None}
+    if directives and directives["severity"] == "hard_block":
+        result["quality_directives"] = directives
+        if not split:
+            return enrich_reference_workset_payload(result, workset=_load_reference_workset_from_db(db_path)), 0
+        packages = _split_review_packages(split)
+        generation_id = split["review_generation_id"]
+        output = agent_work.write_package_file(db_path, "reference_core", "split_review_packages.json", {
+            "kind": "reference_split_review_packages",
+            "split_review_packages": packages,
+            "package_count": len(packages),
+            "review_generation_id": generation_id,
+        })
+        return {
+            **result,
+            "requires_split_review": True,
+            "split_review_package_count": len(packages),
+            "split_review_packages_path": output,
+            "review_generation_id": generation_id,
+            "allowed_payload_shape": split_review_payload_shape(generation_id),
+        }, 0
+    if recovered_core_pending:
+        return enrich_reference_workset_payload(result, workset=_load_reference_workset_from_db(db_path)), 0
+    result, code = prepare_reference_workset(db_path)
+    if code == 0:
+        result["db_path"] = str(db_path)
+        result.setdefault("next_action", "persist_references")
+        if result["next_action"] == "persist_references":
+            result = enrich_reference_workset_payload(result)
+    return result, code
 
 
 def _split_review_payload_errors(
@@ -943,11 +1022,37 @@ def _split_review_payload_errors(
 
 
 def _run_split_reviews(db_path: Path, payload: dict[str, Any]) -> tuple[dict[str, Any], int, bool]:
-    prepared, code = prepare_reference_workset(db_path)
-    if code != 0:
-        return prepared, code, False
-    workset = _read_workset_from_prepare_payload(prepared)
-    accepted_entry_indexes = _accepted_reference_entry_indexes(db_path)
+    generation_id = payload.get("review_generation_id")
+    with runtime_db.connect_db(db_path) as connection:
+        _, repair = reference_quality_repair(connection)
+        receipt = runtime_db.fetch_action_receipts(connection).get("persist_reference_entry_splits", {})
+    if (
+        not repair and generation_id
+        and generation_id == receipt.get("metadata", {}).get("recovered_review_generation_id")
+    ):
+        return {
+            "error": {
+                "code": "reference_split_review_already_applied",
+                "message": "The recovered split is already applied. Use status to continue.",
+            },
+        }, 2, False
+    if repair:
+        if generation_id != repair["review_generation_id"]:
+            return {
+                "error": {
+                    "code": "reference_split_review_invalid",
+                    "message": "Reload the current split review packages and submit their review_generation_id.",
+                },
+                "review_generation_id": repair["review_generation_id"],
+            }, 2, False
+        workset = repair
+        accepted_entry_indexes = set()
+    else:
+        prepared, code = prepare_reference_workset(db_path)
+        if code != 0:
+            return prepared, code, False
+        workset = _read_workset_from_prepare_payload(prepared)
+        accepted_entry_indexes = _accepted_reference_entry_indexes(db_path)
     split_packages = _split_review_packages(
         workset,
         accepted_entry_indexes=accepted_entry_indexes,
@@ -994,7 +1099,8 @@ def _run_split_reviews(db_path: Path, payload: dict[str, Any]) -> tuple[dict[str
     result, code = call_algorithm_handler(
         "_handle_persist_reference_entry_splits",
         db_path,
-        payload={"blocks": blocks},
+        payload={"blocks": blocks, "review_generation_id": generation_id or ""},
+        recovery=bool(repair),
     )
     if code == 0:
         api_summary = _resolve_reference_api(db_path)
@@ -1376,6 +1482,19 @@ def _persist_runtime_warnings(db_path: Path, warnings: list[str]) -> None:
 
 
 def persist_references(db_path: Path, payload: dict[str, Any]) -> tuple[dict[str, Any], int]:
+    if "split_reviews" not in payload:
+        with runtime_db.connect_db(db_path) as connection:
+            directives, split = reference_quality_repair(connection)
+        if split:
+            return {
+                "error": {
+                    "code": "reference_split_review_required",
+                    "message": "Repair the source reference boundaries before resubmitting reference reviews.",
+                },
+                "quality_directives": directives,
+                "next_action": "persist_references",
+                "allowed_payload_shape": split_review_payload_shape(split["review_generation_id"]),
+            }, 2
     if "metadata_reviews" in payload:
         return {
             "error": {
@@ -1437,6 +1556,9 @@ def persist_references(db_path: Path, payload: dict[str, Any]) -> tuple[dict[str
     }
     result, code = call_algorithm_handler("_handle_persist_references", db_path, payload=reference_payload)
     if code != 0:
+        if (result.get("error") or {}).get("code") == "reference_quality_hard_block":
+            with runtime_db.connect_db(db_path) as connection:
+                result["quality_directives"], _ = reference_quality_repair(connection)
         return result, code
     metadata_workset, metadata_code = prepare_reference_metadata_enrichment(db_path)
     all_warnings = merge_warnings(

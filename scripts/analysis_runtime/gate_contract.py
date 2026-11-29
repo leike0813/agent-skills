@@ -6,6 +6,7 @@ from typing import Any
 from . import runtime_db
 from . import scoring
 from . import profiles
+from . import references
 from .payload_normalization import CANONICAL_METADATA_FIELDS
 
 
@@ -191,23 +192,6 @@ def _missing_prerequisites(connection: Any, next_action: str) -> list[str]:
     return missing
 
 
-def _quality_directives(connection: Any) -> dict[str, Any] | None:
-    issues = runtime_db.fetch_active_reference_quality_issues(connection)
-    if not issues:
-        return None
-    severity = "hard_block" if any(issue.get("severity") == "hard_block" for issue in issues) else "warning"
-    return {
-        "kind": "stage5_reference_quality",
-        "severity": severity,
-        "instruction": (
-            "Repair hard reference rows and resubmit persist_references."
-            if severity == "hard_block"
-            else "Review reference warnings; correct rows when possible or explicitly accept warnings."
-        ),
-        "issues": issues,
-    }
-
-
 def status_payload(db_path: Path) -> dict[str, Any]:
     with runtime_db.connect_db(db_path) as connection:
         state = runtime_db.fetch_workflow_state(connection) or {}
@@ -219,6 +203,7 @@ def status_payload(db_path: Path) -> dict[str, Any]:
                 profiles.require_classification(connection)
             except ValueError:
                 next_action = "persist_literature_classification"
+        quality_directives, split_repair = references.reference_quality_repair(connection)
         payload = {
             "db_path": str(db_path),
             "workflow_state": state,
@@ -227,9 +212,13 @@ def status_payload(db_path: Path) -> dict[str, Any]:
             "missing_prerequisites": _missing_prerequisites(connection, next_action),
             "execution_note": _execution_note(next_action),
             "instruction_refs": _instruction_refs(next_action),
-            "allowed_payload_shape": _allowed_payload_shape(next_action, connection),
+            "allowed_payload_shape": (
+                references.split_review_payload_shape(split_repair["review_generation_id"])
+                if split_repair and next_action == "persist_references"
+                else _allowed_payload_shape(next_action, connection)
+            ),
             "field_guidance": _field_guidance(next_action, connection),
-            "quality_directives": _quality_directives(connection),
+            "quality_directives": quality_directives,
             "warnings": runtime_db.fetch_runtime_warnings(connection),
             "error": runtime_db.fetch_latest_error(connection),
             "receipts": sorted(runtime_db.fetch_action_receipts(connection)),
