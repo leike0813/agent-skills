@@ -227,12 +227,7 @@ def handle_persist_references(args: argparse.Namespace) -> int:
         _print(rejection)
         return code
     if not args.payload_file:
-        result, code = references.prepare_reference_workset(db_path)
-        if code == 0:
-            result["db_path"] = str(db_path)
-            result.setdefault("next_action", "persist_references")
-            if result.get("next_action") == "persist_references":
-                result = references.enrich_reference_workset_payload(result)
+        result, code = references.prepare_reference_submission(db_path)
         _print(result)
         return code
 

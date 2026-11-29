@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from . import deterministic_core
+from .deterministic_core import reference_split_repair_workset
 
 
 def reference_hard_quality_reason_codes(item: dict[str, Any]) -> list[str]:

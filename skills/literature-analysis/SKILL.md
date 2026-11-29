@@ -373,6 +373,7 @@ python scripts/run_analysis.py persist_references \
 - core payload 使用 `reference_reviews[]`，每项保持 `reference_key`，`selected_parse_pattern` 取自允许集合，并填写 `authors`、`title`、`publication_year` 与可选 `review_notes`。
 - core review 不提交 `metadata`、`raw`、`confidence`、`ref_index` 等 runtime 字段。
 - 边界不稳定时先按 `split_review_packages` 提交 `split_reviews[]`；修正文本必须保留原始 tokens、语言与标识符。
+- 遇到 `reference_quality_hard_block` 时按 `quality_directives.repair_kind` 恢复。`split_reviews` 先重新 prepare 并提交当前 `review_generation_id` 和修正后的拆分，再读取新批次。`reference_reviews` 在当前批次修正题录后重交。
 - core 成功后使用 `metadata_evidence_reviews[]`，status 只能是 `fields_extracted`、`existing_fields_confirmed`、`no_local_evidence`，只填写本地可见的 canonical metadata。
 - author 边界保持完整，title 使用原文文字系统，不得 placeholder、翻译或补造。
 - 成功后按 `next_action` 进入 citation prepare。Reference 细节读取 [reference_extraction.md](references/reference_extraction.md)。

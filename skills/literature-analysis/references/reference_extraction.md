@@ -495,6 +495,11 @@ When `file_quality_low=true`, do not fabricate high-confidence rows. Use split r
 - `reference_numbering_anomaly_detected`
 - `reference_parse_low_confidence`
 
+When a submission returns `reference_quality_hard_block`, follow `quality_directives.repair_kind`.
+
+- `split_reviews`: call `persist_references` without a payload and read the returned split review packages. Join URL continuations and partial author lists to their source entry. Submit `split_reviews` together with the returned `review_generation_id`, then draft against the regenerated core batches.
+- `reference_reviews`: open the current core batches and resubmit the corrected rows with the required coverage keys. Preserve source-backed short titles and titles shared with the author's organization when the source shows both fields.
+
 Hard block example:
 
 ```json
