@@ -1,0 +1,6181 @@
+{
+  "schemaVersion": 1,
+  "daemonVersion": "0.27.4",
+  "verifiedAt": "2026-12-16",
+  "method": "公开仓库 main 分支 apps/daemon/src 的路由注册语句 + 本机 daemon 逐条 OPTIONS 核验；流式与二进制标记来自源码处理器特征",
+  "counts": {
+    "endpoints": 363,
+    "read": 137,
+    "write": 226,
+    "stream": 29,
+    "binary": 11,
+    "sourceUnverified": 7,
+    "wildcard": 3,
+    "ambiguous": 17,
+    "mainOnly": 18
+  },
+  "endpoints": [
+    {
+      "path": "/api/:path*",
+      "domain": "(wildcard)",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": null,
+      "binary": null,
+      "sourceVerified": false,
+      "wildcard": true
+    },
+    {
+      "path": "/api/*",
+      "domain": "(wildcard)",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": null,
+      "binary": null,
+      "sourceVerified": true,
+      "wildcard": true,
+      "aliases": [
+        "/*splat"
+      ],
+      "source": [
+        "apps/daemon/src/static-spa.ts"
+      ]
+    },
+    {
+      "path": "/api/active",
+      "domain": "active",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": null,
+      "binary": null,
+      "sourceVerified": false,
+      "wildcard": false
+    },
+    {
+      "path": "/api/agents",
+      "domain": "agents",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/agents/:agentId/companion/install",
+      "domain": "agents",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/agents/:agentId/oauth-launch",
+      "domain": "agents",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/amr/models",
+      "domain": "amr",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/amr/web-intent",
+      "domain": "amr",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/analytics/config",
+      "domain": "analytics",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/telemetry.ts"
+      ]
+    },
+    {
+      "path": "/api/analytics/input-checkpoint",
+      "domain": "analytics",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/telemetry.ts"
+      ]
+    },
+    {
+      "path": "/api/analytics/mcp/context",
+      "domain": "analytics",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/telemetry.ts"
+      ]
+    },
+    {
+      "path": "/api/analytics/mcp/event",
+      "domain": "analytics",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/telemetry.ts"
+      ]
+    },
+    {
+      "path": "/api/app-config",
+      "domain": "app-config",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/applied-plugins",
+      "domain": "applied-plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/applied-plugins/:snapshotId",
+      "domain": "applied-plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/applied-plugins/:snapshotId/canon",
+      "domain": "applied-plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/applied-plugins/export",
+      "domain": "applied-plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/applied-plugins/prune",
+      "domain": "applied-plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/artifacts/lint",
+      "domain": "artifacts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/artifacts/save",
+      "domain": "artifacts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/asset-cache",
+      "domain": "asset-cache",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/assets.ts"
+      ]
+    },
+    {
+      "path": "/api/atoms",
+      "domain": "atoms",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/atoms/:id",
+      "domain": "atoms",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/attribution/bridge-url",
+      "domain": "attribution",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/attribution.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-ingestions",
+      "domain": "automation-ingestions",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/automation.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-proposals",
+      "domain": "automation-proposals",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/automation.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-proposals/:id",
+      "domain": "automation-proposals",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/automation.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-proposals/:id/apply",
+      "domain": "automation-proposals",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/automation.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-proposals/:id/reject",
+      "domain": "automation-proposals",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/automation.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-source-packets",
+      "domain": "automation-source-packets",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/automation.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-source-packets/:id",
+      "domain": "automation-source-packets",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/automation.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-templates",
+      "domain": "automation-templates",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/routine.ts"
+      ]
+    },
+    {
+      "path": "/api/automation-templates/:id",
+      "domain": "automation-templates",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/routine.ts"
+      ]
+    },
+    {
+      "path": "/api/brands",
+      "domain": "brands",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/brands/:id",
+      "domain": "brands",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/brands/:id/cancel-extraction",
+      "domain": "brands",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/brands/:id/continue-extraction",
+      "domain": "brands",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/brands/:id/extract-from-html",
+      "domain": "brands",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/brands/:id/finalize",
+      "domain": "brands",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/brands/:id/logo",
+      "domain": "brands",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/brands/:id/preview",
+      "domain": "brands",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/brand-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/chat",
+      "domain": "chat",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/codex-pets",
+      "domain": "codex-pets",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/codex-pets/:id/spritesheet",
+      "domain": "codex-pets",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/codex-pets/sync",
+      "domain": "codex-pets",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/community/discord",
+      "domain": "community",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/open-design-public-metadata.ts"
+      ]
+    },
+    {
+      "path": "/api/craft",
+      "domain": "craft",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/craft/:id",
+      "domain": "craft",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/critique/conformance",
+      "domain": "critique",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/daemon/db",
+      "domain": "daemon",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/daemon/db/vacuum",
+      "domain": "daemon",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/daemon/db/verify",
+      "domain": "daemon",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/daemon/shutdown",
+      "domain": "daemon",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/daemon/status",
+      "domain": "daemon",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/deploy/cloudflare-pages/zones",
+      "domain": "deploy",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/deploy.ts"
+      ]
+    },
+    {
+      "path": "/api/deploy/config",
+      "domain": "deploy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/deploy.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts",
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id",
+      "domain": "design-systems",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts",
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/archive",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/file",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/files",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/preview",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/revision-jobs",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/revisions",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/revisions/:revisionId",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/showcase",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/static",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "aliases": [
+        "/api/design-systems/:param/static"
+      ],
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/sync-assets",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/token-contract/rebuild-jobs",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/:id/workspace",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/generation-jobs",
+      "domain": "design-systems",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/generation-jobs/:jobId",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-systems.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/import/github",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/import/local",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/import/shadcn",
+      "domain": "design-systems",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/design-systems/install",
+      "domain": "design-systems",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/design-templates",
+      "domain": "design-templates",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/design-templates/:id",
+      "domain": "design-templates",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/diagnostics/amr-terminal-reports",
+      "domain": "diagnostics",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/server.ts"
+      ]
+    },
+    {
+      "path": "/api/dialog/open-folder",
+      "domain": "dialog",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/dir-exists",
+      "domain": "dir-exists",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/editors",
+      "domain": "editors",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/host-tools.ts"
+      ]
+    },
+    {
+      "path": "/api/github/open-design",
+      "domain": "github",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/open-design-public-metadata.ts"
+      ]
+    },
+    {
+      "path": "/api/github/open-design/releases/latest",
+      "domain": "github",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/open-design-public-metadata.ts"
+      ]
+    },
+    {
+      "path": "/api/health",
+      "domain": "health",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/server.ts"
+      ]
+    },
+    {
+      "path": "/api/import/claude-design",
+      "domain": "import",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/import/folder",
+      "domain": "import",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/analytics-entry",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/analytics-profile",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/login",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/login/cancel",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/logout",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/message-center-public/messages",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/status",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/integrations/vela/wallet",
+      "domain": "integrations",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/vela.ts"
+      ]
+    },
+    {
+      "path": "/api/library/assets",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/assets/:id",
+      "domain": "library",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/assets/:id/apply",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/assets/:id/edit-as-page",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/assets/:id/element",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/assets/:id/figma",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/assets/:id/raw",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/clipper-probe",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/connection",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/events",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/ingest",
+      "domain": "library",
+      "methods": [],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "sourceMethods": [
+        "OPTIONS",
+        "POST"
+      ],
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/pair",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/pair/confirm",
+      "domain": "library",
+      "methods": [],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "sourceMethods": [
+        "OPTIONS",
+        "POST"
+      ],
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/library/sync",
+      "domain": "library",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/live-artifacts",
+      "domain": "live-artifacts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/live-artifacts/:artifactId",
+      "domain": "live-artifacts",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/live-artifacts/:artifactId/preview",
+      "domain": "live-artifacts",
+      "methods": [],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "sourceMethods": [
+        "GET",
+        "OPTIONS"
+      ],
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/live-artifacts/:artifactId/refresh",
+      "domain": "live-artifacts",
+      "methods": [],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "sourceMethods": [
+        "OPTIONS",
+        "POST"
+      ],
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/live-artifacts/:artifactId/refreshes",
+      "domain": "live-artifacts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/marketplaces",
+      "domain": "marketplaces",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/marketplaces.ts"
+      ]
+    },
+    {
+      "path": "/api/marketplaces/:id",
+      "domain": "marketplaces",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/marketplaces.ts"
+      ]
+    },
+    {
+      "path": "/api/marketplaces/:id/plugins",
+      "domain": "marketplaces",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/marketplaces.ts"
+      ]
+    },
+    {
+      "path": "/api/marketplaces/:id/refresh",
+      "domain": "marketplaces",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/marketplaces.ts"
+      ]
+    },
+    {
+      "path": "/api/marketplaces/:id/trust",
+      "domain": "marketplaces",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/marketplaces.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/install-info",
+      "domain": "mcp",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/install/codex",
+      "domain": "mcp",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/install/codex/status",
+      "domain": "mcp",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/oauth/callback",
+      "domain": "mcp",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/oauth/disconnect",
+      "domain": "mcp",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/oauth/start",
+      "domain": "mcp",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/oauth/status",
+      "domain": "mcp",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/mcp/servers",
+      "domain": "mcp",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/mcp-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/media/config",
+      "domain": "media",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/media/models",
+      "domain": "media",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/media/providers/aihubmix/models",
+      "domain": "media",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/media/providers/elevenlabs/voices",
+      "domain": "media",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/media/providers/vela/models",
+      "domain": "media",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/media/tasks/:id/wait",
+      "domain": "media",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/memory",
+      "domain": "memory",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/:id",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/config",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/connectors/extract",
+      "domain": "memory",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/connectors/suggest",
+      "domain": "memory",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/events",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/extract",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/extractions",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/extractions/:id",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/index",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/rules/suggest",
+      "domain": "memory",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/system-prompt",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/tree",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/tree/:id",
+      "domain": "memory",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/verifications",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/memory/verifications/:id",
+      "domain": "memory",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/memory.ts"
+      ]
+    },
+    {
+      "path": "/api/metrics",
+      "domain": "metrics",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/daemon.ts"
+      ]
+    },
+    {
+      "path": "/api/observability/event",
+      "domain": "observability",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/telemetry.ts"
+      ]
+    },
+    {
+      "path": "/api/orbit/run",
+      "domain": "orbit",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/orbit/status",
+      "domain": "orbit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/apply",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/apply-local",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/asset/*splat",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "splat": true,
+      "aliases": [
+        "/api/plugins/:param/asset/:param"
+      ],
+      "source": [
+        "apps/daemon/src/routes/plugins/assets.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/doctor",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/duplicate-project",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/example/:name",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/assets.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/preview",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/assets.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/share-project",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/trust",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/uninstall",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/:id/upgrade",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/events",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/events/purge",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/events/snapshot",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/events/stats",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/install",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/share-tasks/:id/wait",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/stats",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/upload-folder",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/plugins/upload-zip",
+      "domain": "plugins",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/preview/isolation",
+      "domain": "preview",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/server.ts"
+      ]
+    },
+    {
+      "path": "/api/project-locations",
+      "domain": "project-locations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/project-locations/scan",
+      "domain": "project-locations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "aliases": [
+        "/api/projects/:param"
+      ],
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/archive",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/archive/batch",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/browser-sessions",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/browser-sessions.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/browser-sessions/:sessionId",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/browser-sessions.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/chat-artifact-snapshots/:sid",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/chat-artifacts.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/chat-artifact-snapshots/:sid/content",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/chat-artifacts.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/chat-artifact-snapshots/:sid/thumbnail",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/chat-artifacts.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/collab/bootstrap",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/collab/changed",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/collab/publish",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/collab/pull",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/collab/status",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/collab/sync-intent",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/collab/update",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/comment-sync-state",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": null,
+      "binary": null,
+      "sourceVerified": false,
+      "wildcard": false
+    },
+    {
+      "path": "/api/projects/:id/comments/align",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/comments.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/comments/read",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/comments.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/conversations.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/conversations.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/comments",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/comments.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/comments/:commentId",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/comments.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/comments/:commentId/anchor",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/comments.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/comments/:commentId/reorder",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/comments.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/comments/pull",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/comments.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/messages",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/conversations.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/messages/:mid",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/conversations.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/conversations/:cid/messages/:mid/artifacts",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/chat-artifacts.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/deploy",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/deploy.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/deploy/preflight",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/deploy.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/deployments",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/deploy.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/deployments/:deploymentId/check-link",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/deploy.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/design-system-copy",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/design-system-package-audit",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/design-token-suggestions",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/duplicate",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/events",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "aliases": [
+        "/api/projects/:projectId/events"
+      ],
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export/*splat",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "splat": true,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export/html",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export/image",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export/manifest",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export/pdf",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export/pdf-image",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/export/pptx",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/figma/import",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/server.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/files",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/files/:filename",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "aliases": [
+        "/api/projects/:id/files/:name"
+      ],
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/files/:name/preview",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/files/rename",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/finalize/:provider",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/folders",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/handoff",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/handoff.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/media/generate",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/media/hyperframes/scaffold",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/media/motion-compare",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/media/motion-reference",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/media/stock-search",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/media/tasks",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/open-in",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/host-tools.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugin-candidates",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugin-candidates/:candidateId/dismiss",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugin-candidates/:candidateId/draft",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugin-candidates/:candidateId/share-tasks",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugins/contribute-open-design",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugins/install-folder",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugins/publish-github",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/plugins/share-tasks",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/presence",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-presence.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/presence/heartbeat",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-presence.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/presence/leave",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-presence.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/preview-url",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/preview/:scope/renew",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/scenario/restore-automatic",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/search",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/share-state",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-sync.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/submissions",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/tabs",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/terminals",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/terminal.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/terminals/:tid",
+      "domain": "projects",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/terminal.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/terminals/:tid/kill",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/terminal.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/terminals/:tid/resize",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/terminal.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/terminals/:tid/stdin",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/terminal.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/terminals/:tid/stream",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/terminal.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/upload",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/working-dir",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/import-export-routes.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/workspace-artifacts/:aid",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/chat-artifacts.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:id/workspace-scope",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:param/raw",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": null,
+      "binary": true,
+      "sourceVerified": false,
+      "wildcard": false
+    },
+    {
+      "path": "/api/projects/:projectId/applied-plugins",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/plugins/index.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:projectId/critique/:runId/artifact",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:projectId/critique/:runId/interrupt",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:projectId/genui",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:projectId/genui/:surfaceId/revoke",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/projects/:projectId/genui/prefill",
+      "domain": "projects",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/prompt-templates",
+      "domain": "prompt-templates",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/prompt-templates/:surface/:id",
+      "domain": "prompt-templates",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/provider/models",
+      "domain": "provider",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/proxy/:provider/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/proxy/aihubmix/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": null,
+      "sourceVerified": false,
+      "wildcard": false
+    },
+    {
+      "path": "/api/proxy/anthropic/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/proxy/azure/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/proxy/google/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/proxy/ollama/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/proxy/openai/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/proxy/senseaudio/stream",
+      "domain": "proxy",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": null,
+      "sourceVerified": false,
+      "wildcard": false
+    },
+    {
+      "path": "/api/public-file-stops",
+      "domain": "public-file-stops",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/public-file-stop-retry.ts"
+      ]
+    },
+    {
+      "path": "/api/public-file-stops/retry",
+      "domain": "public-file-stops",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/public-file-stop-retry.ts"
+      ]
+    },
+    {
+      "path": "/api/ready",
+      "domain": "ready",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/server.ts"
+      ]
+    },
+    {
+      "path": "/api/recent-dirs",
+      "domain": "recent-dirs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/research/search",
+      "domain": "research",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/routines",
+      "domain": "routines",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/routine.ts"
+      ]
+    },
+    {
+      "path": "/api/routines/:id",
+      "domain": "routines",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/routine.ts"
+      ]
+    },
+    {
+      "path": "/api/routines/:id/run",
+      "domain": "routines",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/routine.ts"
+      ]
+    },
+    {
+      "path": "/api/routines/:id/runs",
+      "domain": "routines",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/routine.ts"
+      ]
+    },
+    {
+      "path": "/api/routines/:id/runs/:runId/crystallize",
+      "domain": "routines",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/routine.ts"
+      ]
+    },
+    {
+      "path": "/api/run-notices",
+      "domain": "run-notices",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:id",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:id/agui",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:id/cancel",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:id/events",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "aliases": [
+        "/api/runs/:runId/events"
+      ],
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:id/feedback",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:id/result-package",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:id/steer",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:runId/devloop-iterations",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:runId/genui",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:runId/genui/:surfaceId",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:runId/genui/:surfaceId/respond",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/:runId/replay",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/genui.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/active-count",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/runs/by-plugin-workflow/:workflowId",
+      "domain": "runs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/runs.ts"
+      ]
+    },
+    {
+      "path": "/api/skills",
+      "domain": "skills",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/skills/:id",
+      "domain": "skills",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/skills/:id/assets/*splat",
+      "domain": "skills",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": true,
+      "sourceVerified": true,
+      "wildcard": false,
+      "splat": true,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/skills/:id/example",
+      "domain": "skills",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/skills/:id/files",
+      "domain": "skills",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/skills/import",
+      "domain": "skills",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/skills/install",
+      "domain": "skills",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/static-resource.ts"
+      ]
+    },
+    {
+      "path": "/api/social-share",
+      "domain": "social-share",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/social-share.ts"
+      ]
+    },
+    {
+      "path": "/api/strategies/od-next/rollout",
+      "domain": "strategies",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/strategy-rollout.ts"
+      ]
+    },
+    {
+      "path": "/api/system/open-external",
+      "domain": "system",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/templates",
+      "domain": "templates",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/templates/:id",
+      "domain": "templates",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/test/connection",
+      "domain": "test",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/chat.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/*",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": null,
+      "binary": null,
+      "sourceVerified": false,
+      "wildcard": true
+    },
+    {
+      "path": "/api/tools/deliverable-syntax/check",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/deliverable-syntax-tool.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/design-systems/read",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/design-system-tool.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/library/apply",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/library/search",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/library.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/live-artifacts/create",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/live-artifacts/list",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/live-artifacts/refresh",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/live-artifacts/update",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/live-artifact.ts"
+      ]
+    },
+    {
+      "path": "/api/tools/media/generate",
+      "domain": "tools",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/media.ts"
+      ]
+    },
+    {
+      "path": "/api/upload",
+      "domain": "upload",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/version",
+      "domain": "version",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/server.ts"
+      ]
+    },
+    {
+      "path": "/api/whats-new",
+      "domain": "whats-new",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/whats-new.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/active",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/billing",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/billing/catalog",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/billing/checkout",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/billing/interests/:clientId",
+      "domain": "workspace",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/billing/preflight",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/billing/request-concurrency",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/context",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/directory",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/events",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": true,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/invite",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/invite/continue",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/members",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/projects/team",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/collab-context.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/resources/:kind/:id/copy-check",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/team-resources.ts"
+      ]
+    },
+    {
+      "path": "/api/workspace/resources/:kind/:id/state",
+      "domain": "workspace",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PUT"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/team-resources.ts"
+      ]
+    },
+    {
+      "path": "/api/workspaces/:workspaceId/projects",
+      "domain": "workspaces",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/workspaces/:workspaceId/projects/:projectId/move",
+      "domain": "workspaces",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/workspaces/:workspaceId/projects/batch-delete",
+      "domain": "workspaces",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/workspaces/:workspaceId/projects/batch-move",
+      "domain": "workspaces",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/project/index.ts"
+      ]
+    },
+    {
+      "path": "/api/xai/auth/status",
+      "domain": "xai",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "class": "read",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/xai.ts"
+      ]
+    },
+    {
+      "path": "/api/xai/oauth/cancel",
+      "domain": "xai",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/xai.ts"
+      ]
+    },
+    {
+      "path": "/api/xai/oauth/complete",
+      "domain": "xai",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/xai.ts"
+      ]
+    },
+    {
+      "path": "/api/xai/oauth/disconnect",
+      "domain": "xai",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/xai.ts"
+      ]
+    },
+    {
+      "path": "/api/xai/oauth/start",
+      "domain": "xai",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/xai.ts"
+      ]
+    },
+    {
+      "path": "/api/xai/search",
+      "domain": "xai",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "class": "write",
+      "stream": false,
+      "binary": false,
+      "sourceVerified": true,
+      "wildcard": false,
+      "source": [
+        "apps/daemon/src/routes/xai.ts"
+      ]
+    }
+  ],
+  "ambiguous": [
+    {
+      "path": "/api/integrations/vela/api-proxy",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/integrations/vela/message-center",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/integrations/vela/message-center-public",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/integrations/vela/referral-account",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/integrations/vela/referral-summary",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/plugins/:p/asset/:p:p",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/projects/:p/preview/:p/:p",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/skills/:p/assets/",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/collab/sync-digest",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/me",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/message-center:p:p",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/referrals/me",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/touchpoints:p",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/touchpoints/runtime:p",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/v1/workspaces",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    },
+    {
+      "path": "/api/workspace/:p",
+      "reason": "同前缀的对照路径返回相同响应，无法确认是独立路由（可能是兜底路由或提取伪路径）"
+    }
+  ],
+  "mainOnly": [
+    "/api/connectors",
+    "/api/connectors/:connectorId",
+    "/api/connectors/:connectorId/authorization/cancel",
+    "/api/connectors/:connectorId/connect",
+    "/api/connectors/:connectorId/connection",
+    "/api/connectors/auth-configs/prepare",
+    "/api/connectors/composio/config",
+    "/api/connectors/discovery",
+    "/api/connectors/logos/:slug",
+    "/api/connectors/oauth/callback/:connectorId",
+    "/api/connectors/status",
+    "/api/integrations/vela/api-proxy/*splat",
+    "/api/integrations/vela/message-center/*splat",
+    "/api/objects/authorize",
+    "/api/objects/batch",
+    "/api/objects/devices/register",
+    "/api/tools/connectors/execute",
+    "/api/tools/connectors/list"
+  ]
+}
