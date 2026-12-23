@@ -78,11 +78,7 @@ LATEX_TEXT_COMMANDS = {
     "underline",
 }
 
-LATEX_PROTECTED_ENVIRONMENTS = {
-    "verbatim",
-    "Verbatim",
-    "lstlisting",
-    "minted",
+LATEX_MATH_ENVIRONMENTS = {
     "equation",
     "equation*",
     "align",
@@ -95,6 +91,13 @@ LATEX_PROTECTED_ENVIRONMENTS = {
     "multline*",
     "displaymath",
     "math",
+}
+
+LATEX_PROTECTED_ENVIRONMENTS = LATEX_MATH_ENVIRONMENTS | {
+    "verbatim",
+    "Verbatim",
+    "lstlisting",
+    "minted",
     "thebibliography",
     "tikzpicture",
 }
@@ -302,7 +305,7 @@ def build_segments(text: str, intervals: list[Interval], default_role: str) -> l
 
 
 def add_blank_line_intervals(text: str, intervals: list[Interval]) -> None:
-    for match in re.finditer(r"(?:\r\n|\n|\r)[ \t]*(?:\r\n|\n|\r)+", text):
+    for match in re.finditer(r"(?:\r\n|\n|\r(?!\n))[ \t]*(?:\r\n|\n|\r)+", text):
         add_interval(intervals, match.start(), match.end(), "paragraph_separator", "boundary")
 
 
@@ -725,6 +728,125 @@ def segment_source(text: str, source_format: str) -> tuple[list[dict[str, Any]],
     raise PipelineError("unsupported_format", f"unsupported source format: {source_format}")
 
 
+def paragraph_blocks(segments: list[dict[str, Any]]) -> tuple[list[list[dict[str, Any]]], list[str]]:
+    blocks: list[list[dict[str, Any]]] = [[]]
+    separators = []
+    for segment in segments:
+        if segment["role"] == "paragraph_separator":
+            separators.append(segment["text"])
+            blocks.append([])
+        else:
+            blocks[-1].append(segment)
+    return blocks, separators
+
+
+LATEX_HEADINGS = {
+    "latex_command:" + name
+    for name in ("chapter", "part", "section", "subsection", "subsubsection", "paragraph", "subparagraph")
+}
+MOVABLE_MATH = {"display_math"} | {"latex_environment:" + name for name in LATEX_MATH_ENVIRONMENTS}
+FIXED_ROLES = {
+    "block_marker", "table_marker", "html_tag", "image", "latex_comment",
+    "latex_command:title", "latex_command:caption", "latex_command:label",
+    "latex_command:documentclass", "latex_command:maketitle", "latex_command:usepackage",
+}
+
+
+def block_type(block: list[dict[str, Any]]) -> str:
+    has_prose = False
+    heading = False
+    for part in block:
+        role = part["role"]
+        if part["kind"] == "prose":
+            has_prose |= bool(part["text"].strip())
+        elif role == "block_marker" and part["text"].lstrip().startswith("#"):
+            heading = True
+        elif role in LATEX_HEADINGS:
+            heading = True
+        elif role in FIXED_ROLES or (part["analysis_effect"] == "boundary" and role not in MOVABLE_MATH):
+            return "fixed"
+    if heading:
+        return "heading"
+    return "paragraph" if has_prose else "fixed"
+
+
+def protected_content(segments: Iterable[dict[str, Any]]) -> list[tuple[str, str]]:
+    return [(s["role"], s["text"]) for s in segments if s["kind"] == "protected"]
+
+
+def restructure(document: dict[str, Any], edits: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Apply approved edits in order, addressing segments from the same base throughout."""
+    blocks, separators = paragraph_blocks(document["segments"])
+    ending = ""
+    if blocks[-1] and blocks[-1][-1]["kind"] == "prose":
+        last = blocks[-1][-1]
+        body = last["text"].rstrip("\r\n")
+        ending = last["text"][len(body):]
+        blocks[-1][-1] = {**last, "text": body}
+
+    def locate(anchor: str) -> tuple[int, int]:
+        for i, block in enumerate(blocks):
+            for j, part in enumerate(block):
+                if part["id"] == anchor and block_type(block) == "paragraph":
+                    return i, j
+        raise PipelineError("invalid_structure", f"{anchor} must identify an ordinary prose paragraph")
+
+    for edit in edits:
+        if "move" in edit:
+            start, _ = locate(edit["move"])
+            side = "before" if "before" in edit else "after"
+            target, _ = locate(edit[side])
+            destination = target + (side == "after")
+            if start < target:
+                destination -= 1
+            if start == target or destination == start:
+                raise PipelineError("invalid_structure", "move must change paragraph order")
+            lo, hi = sorted((start, target))
+            crossed = {block_type(block) for block in blocks[lo + 1:hi]}
+            if "fixed" in crossed or ("heading" in crossed and not edit.get("cross_section")):
+                raise PipelineError("invalid_structure", "check section permission and fixed blocks on the move path")
+            blocks.insert(destination, blocks.pop(start))
+        elif "merge" in edit:
+            i, _ = locate(edit["merge"])
+            if i + 1 >= len(blocks) or block_type(blocks[i + 1]) != "paragraph":
+                raise PipelineError("invalid_structure", "merge needs an adjacent prose paragraph")
+            blocks[i].append({"id": None, "kind": "prose", "role": "join", "text": " "})
+            blocks[i].extend(blocks.pop(i + 1))
+            separators.pop(i)
+        else:
+            i, j = locate(edit["split"])
+            part = blocks[i][j]
+            offset = edit["offset"]
+            if part["kind"] != "prose" or not 0 < offset < len(part["text"]):
+                raise PipelineError("invalid_structure", "split must fall inside a prose segment")
+            wrappers = {"link_markup", "inline_markup", "latex_markup"}
+            if any(s["role"] in wrappers for s in blocks[i][:j]) and any(
+                s["role"] in wrappers for s in blocks[i][j + 1:]
+            ):
+                raise PipelineError("invalid_structure", "split may fall inside inline markup")
+            prefix = "".join(s["text"] for s in blocks[i][:j]) + part["text"][:offset]
+            if prefix.count("[") != prefix.count("]"):
+                raise PipelineError("invalid_structure", "split may separate a citation or link")
+            left = part["text"][:offset].rstrip(" \t")
+            right = part["text"][offset:].lstrip(" \t")
+            if not left.strip() or not right.strip() or left.endswith(("\n", "\r")) or right.startswith(("\n", "\r")):
+                raise PipelineError("invalid_structure", "split needs prose on both sides")
+            blocks.insert(i + 1, [{**part, "id": None, "text": right}, *blocks[i][j + 1:]])
+            blocks[i][j:] = [{**part, "text": left}]
+            newline = re.search(r"\r\n|\r|\n", separators[0] if separators else part["text"] + ending)
+            separators.insert(i, (newline[0] if newline else "\n") * 2)
+
+    text = "".join(
+        "".join(part["text"] for part in block) + separator
+        for block, separator in zip(blocks, [*separators, ending], strict=True)
+    )
+    segments, warnings = segment_source(text, document["source"]["format"])
+    parsed, boundaries = paragraph_blocks(segments)
+    if boundaries != separators or [protected_content(b) for b in parsed] != [protected_content(b) for b in blocks]:
+        raise PipelineError("invalid_structure", "paragraph edits changed protected syntax or boundaries")
+    return assemble_document(document["source"], segments, warnings)
+
+
 def manifest_payload(document: dict[str, Any]) -> dict[str, Any]:
     source = document["source"]
     segments = document["segments"]
@@ -1137,14 +1259,21 @@ def make_document(
     segments: list[dict[str, Any]],
     warnings: Sequence[str],
 ) -> dict[str, Any]:
+    source = {
+        "name": source_path.name,
+        "format": source_format,
+        "sha256": sha256_bytes(raw_bytes),
+        "byte_order_mark": has_bom,
+    }
+    return assemble_document(source, segments, warnings)
+
+
+def assemble_document(
+    source: dict[str, Any], segments: list[dict[str, Any]], warnings: Sequence[str]
+) -> dict[str, Any]:
     document: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
-        "source": {
-            "name": source_path.name,
-            "format": source_format,
-            "sha256": sha256_bytes(raw_bytes),
-            "byte_order_mark": has_bom,
-        },
+        "source": source,
         "segments": segments,
         "manifest_sha256": "",
         "analysis": {},

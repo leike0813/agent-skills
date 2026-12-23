@@ -5,7 +5,7 @@ Read this reference in review and full modes after `SKILL.md` and the selected m
 ## Contents
 
 1. Evidence and information-unit discipline
-2. Content, lexical, organization, rhythm, and voice probes
+2. Content, academic, lexical, organization, rhythm, and voice probes
 3. Intervention selection and dependencies
 4. Worked examples
 5. Final challenge
@@ -50,6 +50,8 @@ Before recommending deletion, merge, or split, write a compact proposition for e
 
 Two sentences are redundant only when these marks are the same and the repetition has no purposeful emphasis, recap, or cohesion function. A shorter rewrite is unsafe when it drops even one marked difference.
 
+Treat direct quotations as fixed text. Preserve their exact wording and punctuation, delimiters, and attribution, and do not introduce wording into or take wording out of a quotation.
+
 ## Content probes
 
 ### Significance and promotion
@@ -85,6 +87,36 @@ First identify what the genre permits and what the source already claims. A meth
 
 Flag stance erasure only when local or document-level evidence shows that an existing judgment has been converted into anonymous, uniformly cautious prose. The absence of `I` or `we` alone is not evidence. A safe intervention can restore an actor, judgment verb, or evidence-matched assertion already supported by the source or explicit user input. If the needed view, disagreement, limitation, surprise, or cognitive history is absent, record the item as unresolved and request author input. Never manufacture it as a humanizing device.
 
+### Academic argument and evidence probes
+
+Use the section's function before treating a missing link as a defect. A method detail can be necessary for reproducibility even when it does no argumentative work, and a related-work fact can be legitimate under a survey convention.
+
+#### Prescription in analytical prose (Pattern 40)
+
+Ask whether a prescriptive phrase replaces a finding or limitation. In analysis or discussion, remove only a prescriptive frame whose meaning is already available in the source. Report an unsupported recommendation and leave it unresolved unless the author explicitly authorizes its removal. Prescription in Future Work or a bounded recommendation subsection can be functional.
+
+Never infer `has not been tested` from `requires further investigation`. If the source does not supply the missing limitation, ask for the author's intended claim or leave it unresolved.
+
+#### Facts without an explicit link (Pattern 41)
+
+For each cited result, ask what it establishes for the current question. A fact is actionable when its contribution is absent and cannot be recovered from nearby source text.
+
+Never invent a purpose, explanation, causal link, or consequence. If the source states the link elsewhere in the same section, reorder or merge existing units so that it follows the fact. Preserve the source's association strength. An observed association does not support a causal rewrite. Keep legitimate survey lists and method details needed for reproducibility.
+
+#### Repeated study introductions (Pattern 42)
+
+Shorten a repeated full introduction only for the same study in nearby related context. Preserve the first full citation, distant references, and later mentions that add a distinct experiment, method, result, or condition. Use a short reference only when its antecedent and cited study remain unambiguous.
+
+#### Template-driven paragraphs (Pattern 43)
+
+Ask what specific question the paragraph answers. Repeated topic-support-summary moves across otherwise unrelated paragraphs are stronger evidence than a paragraph that merely announces its subject. A navigation or transition paragraph may still have a document function.
+
+If an existing argument or link is buried by the current order, reorder, split, or merge units within the same section. Preserve every information unit, claim, qualification, citation, argumentative relation, and authorial stance. Do not delete required methods, ethics, funding, acknowledgments, or reproducibility details.
+
+#### Negative framing in academic argument (Pattern 9)
+
+Remove a denied alternative when no prior claim, competing interpretation, reader assumption, or live contrast establishes it. Keep negations that correct a stated claim or separate similar concepts. Do not change the positive claim or the author's stance to make the prose smoother.
+
 ## Lexical and syntactic probes
 
 ### Vocabulary clusters
@@ -111,9 +143,13 @@ List the proposition and its evidence level. Delete stacked duplicates, but reta
 
 ### Chinese and cross-language prose
 
+Read through the modifiers once to find the action. If stacked openings force a second reading, try bringing the actor forward. For example, “在低温条件下，基于对传感器漂移的分析，研究组对采样间隔进行了调整” can become “研究组分析了低温条件下的传感器漂移，据此调整了采样间隔” **only if** the source places the drift under low temperature. If the condition governs the adjustment, keep it with 调整. When scope is ambiguous, keep the original attachment and flag the ambiguity.
+
+“团队计划对每个样本进行三次复测” can become “团队计划将每个样本复测三次”. “团队复测了三个样本” changes both the unit counted and the status of the work. In “样本由甲组采集，结果由乙组解释”, the two agents matter even when the passive construction repeats.
+
 Check whether an opening or conclusion can be removed without losing topic, scope, or relation. Common candidates include `In recent years`, `with the rapid development of`, `在……背景下`, `随着……不断发展`, generic importance claims, abstract-noun chains, and repeated `从而/进而/此外/因此` sequences.
 
-A background sentence is actionable only when it adds no bounded time, mechanism, source, or study scope and merely delays a concrete claim already present. Begin with that existing claim; do not invent a trend, citation, or historical frame to replace the ritual opening.
+Read the opening and the research question together. What would the reader lose if the opening disappeared? A practical constraint can explain why the question arises even without a date or statistic. Keep that connection. If a ceremonial lead-in repeats the next sentence, start with the first informative background detail or the problem itself, following #38.
 
 Do not flag:
 
@@ -128,15 +164,22 @@ When suggesting a direct Chinese rewrite, retain logical particles that encode a
 
 ### Connector density
 
+Pair the previous ending with the next opening. “召回率在测试集上有所提高” followed by “因此，该模型能泛化到其他场景” makes a claim about transfer. If the source already draws that inference, preserve its strength and flag the gap for the author. If a move creates the inference, reject that order. Deleting 因此 alone may leave the implication intact.
+
 Create a short list of paragraph-initial and sentence-initial connectors. Ask what relation each one adds. A connector is expendable when adjacency already makes the relation obvious or when it announces organization without expressing contrast, cause, sequence, or scope.
 
 Do not remove transitions until paragraphs become a pile of unsupported claims. Logical visibility is part of information preservation.
 
 ### Paragraph templates
 
+Read the questions in order. A result, a generic recap, then a limit on that result may read better with the limit immediately after the result. Two studies reporting the same series of measures may need matching structures. Before combining them, check the original comparison for each measure:
+
+- “阈值为 0.6 时，A 的灵敏度高于 B [1]。阈值为 0.8 时，B 的误报率低于 A [2]。” Each citation supports one comparison.
+- “阈值为 0.6 时，A 的灵敏度较高，而 B 的误报率较低 [1, 2]。” This loses the second threshold and obscures which source supports which result. Retain the two comparisons separately.
+
 Represent each paragraph by function: topic, definition, evidence, interpretation, limitation, transition, synthesis. Repetition becomes suspicious when unrelated paragraphs share the same movement and closing sentence without a genre requirement.
 
-Intervene locally. Changing one empty closing sentence may be enough; do not reorganize sections to create variety.
+Intervene at the smallest supported scope. Within one section, reorder, split, or merge existing units when the evidence shows that the current sequence obscures an existing argument or repeats empty moves. Preserve genre, chapter hierarchy, claims, qualifications, citations, argumentative relations, and authorial stance. A cross-section move requires explicit approval, and full mode executes only the approved scope. Do not restructure merely to create variety.
 
 ### Lists and headings
 
@@ -146,7 +189,7 @@ Headings need not vary for their own sake. Preserve prescribed capitalization an
 
 ## Rhythm probes
 
-Sentence length is only one part of rhythm. For a statistical uniform run, inspect:
+Sentence length may contribute evidence, but no target range or required mix exists. A mechanically uniform run can be visible without a score. Inspect:
 
 - repeated sentence openings or grammatical subjects;
 - identical clause counts;
@@ -155,7 +198,7 @@ Sentence length is only one part of rhythm. For a statistical uniform run, inspe
 - repeated manufactured closers;
 - whether the run is a protocol, list, abstract, definition block, or deliberate cadence.
 
-A supported F37 finding requires both the run and a mechanical local pattern. A natural intervention uses an existing semantic boundary to split or merges propositions that already belong together. Never add filler to lengthen a sentence or delete information to shorten it.
+A supported F37 finding requires both the run and a mechanical local pattern. Use an existing semantic boundary to split or merge propositions that already belong together when that improves their relation. Never add filler to lengthen a sentence or delete information to shorten it.
 
 One short sentence is normal. Several short, abstract declarations that manufacture drama support pattern 31. One em dash is typography; repeated dashes that replace varied clause relations can support pattern 14.
 
@@ -184,12 +227,12 @@ Choose the smallest safe operation:
 | Copula avoidance | Restore `is`, `are`, or `has` | Flattening a predicate with real semantic content |
 | Nominalization chain | Restore a precise verb | Losing a technical construct |
 | Generic connector | Delete or replace with the actual relation | Making argument order unclear |
-| Paragraph template | Remove the empty move | Restructuring the document beyond scope |
-| Uniform rhythm | Split/merge at a semantic boundary | Altering emphasis or chasing statistics |
+| Paragraph template | Remove an empty recap or regroup existing material | Changing a dependency, scope, attribution, or section without approval |
+| Uniform rhythm | Split or merge at a semantic boundary | Altering emphasis, stance, or qualifications |
 | Ritual Chinese framing | Begin with the concrete scope or claim | Removing required institutional phrasing |
 | Erased author stance | Restore a source-backed actor or evidence-matched judgment | Inventing an opinion, disagreement, or limitation |
 
-When several approved findings depend on one another, plan them in this order: remove zero-information repetition; remove unsupported evaluation and ritual phrasing; restore precise verbs; repair empty connectors and metadiscourse; resolve paragraph or list symmetry; adjust sentence rhythm at semantic boundaries; restore source-backed stance and hedge strength; then rescan language-specific patterns and regressions. Skip any class without a supported finding. This dependency order prevents polishing text that a prior safe deletion will remove and does not authorize broader restructuring.
+Plan paragraph changes before editing local wording. After an approved move, check both joins for broken references or transitions. Then address supported wording and rhythm findings and compare the result with the source.
 
 Suggestions in review mode should name the operation and preservation constraint. Finished replacement wording is optional and should be short enough to demonstrate feasibility, not an unapproved rewrite of the document.
 
@@ -219,11 +262,49 @@ The procedure, not the operator, is the focus. The passive is conventional and p
 
 Similar sentence lengths arise from imperative protocol steps. The run is not an F37 finding.
 
-### Chinese ritual framing
+### Academic introductions in two languages
+
+Suppose the supplied material states that offshore turbine inspections depend on access by vessel and the paper studies how to identify tower cracks between visits. Two possible openings keep both facts:
+
+> 海上风电机组的现场巡检受船舶通行条件限制。两次巡检之间如何识别塔筒裂纹，是本文研究的问题。
+
+> We study how to identify tower cracks between offshore turbine inspections. On-site inspections depend on whether vessels can reach the turbines.
+
+Keep a broader English opening when it defines the study population or the venue requires it. A Chinese methods paper may also open directly with a well-defined problem. Preserve the author's voice and follow the brief.
+
+### Empty framing
 
 > 随着数字技术的不断发展，数字平台在社会生活中发挥着越来越重要的作用。
 
-This is suspicious only if it supplies no bounded time, technology, mechanism, or supported importance claim. If the next sentence already states the actual platform change, suggest beginning there. If the sentence defines the study's historical scope, preserve that scope in any edit.
+If the next sentence gives the same background more concretely, compress the repetition. Preserve any distinct claim about the period or the role of platforms. Do not substitute an invented policy or growth figure.
+
+### No one takes the denied position
+
+> Some might ask why this matters. The measured displacement exceeded the design limit.
+
+When no question is being answered, the staged objection can go. Keep a real objection, a disputed hypothesis, or a negative finding even when its wording resembles a stock contrast.
+
+### Empty lesson after evidence
+
+> The towers cooled at 1.1 °C per hour. This illustrates the importance of thermal stability.
+
+The first sentence supplies evidence. The second names a generic lesson without explaining what follows, where the claim applies, or how it advances the argument. Remove it only when the surrounding text supplies no supported interpretation, and do not replace it with another moral.
+
+### Association at its evidential strength
+
+> Wind speed was associated with modal frequency in the observed data.
+
+Retain the association wording. Even when the paper discusses a possible mechanism elsewhere, this sentence reports an association.
+
+### Document description and reproducibility
+
+> This section describes the sampling procedure.
+
+That sentence only announces document structure. Remove it when navigation is unnecessary, while retaining it where a long document needs an overview. The procedural detail below can be necessary for reproduction even though it has no argumentative function.
+
+> Samples were held at 55% relative humidity for 24 h before imaging.
+
+Keep the detail. It may be reordered within the methods section, but it must survive any informative change.
 
 ## Final challenge before reporting
 
@@ -235,5 +316,6 @@ For every retained finding, answer:
 4. Could the same root cause cover another affected span?
 5. Would a careful human editor plausibly leave this unchanged?
 6. If the finding concerns voice, what source or user evidence authorizes the proposed stance?
+7. Does the operation stay within the approved section and approved scope?
 
 If the fifth answer is yes because of genre, voice, or uncertainty, lower confidence or move the item to unresolved observations.

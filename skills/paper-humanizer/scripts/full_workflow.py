@@ -193,6 +193,25 @@ def validate_unresolved(value: Any, context: str) -> dict[str, Any]:
 
 
 def validate_plan_item(value: Any, context: str, finding_ids: set[str]) -> dict[str, Any]:
+    optional = set()
+    if isinstance(value, dict) and "paragraph_edit" in value:
+        optional.add("paragraph_edit")
+        edit = value["paragraph_edit"]
+        if not isinstance(edit, dict):
+            fail("invalid_payload", f"{context}.paragraph_edit must be an object")
+        if "move" in edit:
+            keys = {"move", "before" if "before" in edit else "after"}
+            if "cross_section" in edit:
+                require_bool(edit["cross_section"], f"{context}.cross_section")
+                keys.add("cross_section")
+        elif "split" in edit:
+            keys = {"split", "offset"}
+            require_int(edit.get("offset"), f"{context}.offset", minimum=1)
+        else:
+            keys = {"merge"}
+        require_exact_keys(edit, keys, f"{context}.paragraph_edit")
+        for key in keys - {"cross_section", "offset"}:
+            require_string(edit[key], f"{context}.{key}")
     item = require_exact_keys(
         value,
         {
@@ -205,7 +224,7 @@ def validate_plan_item(value: Any, context: str, finding_ids: set[str]) -> dict[
             "risk",
             "recommendation",
             "disposition",
-        },
+        } | optional,
         context,
     )
     require_id(item["id"], "plan", f"{context}.id")
@@ -323,6 +342,43 @@ def load_document_for_reference(reference: dict[str, Any]) -> dict[str, Any]:
     return document
 
 
+def planned_document(reference: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
+    base = load_document_for_reference(reference)
+    edits = [
+        item["paragraph_edit"] for item in plan["items"]
+        if item["disposition"] == "include" and "paragraph_edit" in item
+    ]
+    return documents.restructure(base, edits) if edits else base
+
+
+def check_candidate(base: dict[str, Any], candidate: dict[str, Any], plan: dict[str, Any]) -> None:
+    expected = planned_document(base, plan)
+    actual = load_document_for_reference(candidate)
+    if actual["source"] != expected["source"] or actual["manifest_sha256"] != expected["manifest_sha256"]:
+        fail("candidate_mismatch", "candidate source or structure differs from the approved plan")
+    if actual["segments"] == expected["segments"]:
+        return
+    if not any(item["disposition"] == "include" and "paragraph_edit" not in item for item in plan["items"]):
+        fail("candidate_mismatch", "no prose changes were approved")
+    # Reparse so a prose edit cannot introduce new syntax or a hidden paragraph break.
+    text = "".join(s["text"] for s in actual["segments"])
+    parsed, _ = documents.segment_source(text, actual["source"]["format"])
+    if documents.protected_content(parsed) != documents.protected_content(expected["segments"]):
+        fail("candidate_mismatch", "prose edits changed protected syntax or paragraph boundaries")
+    # Equal-sized plain paragraphs can exchange places without changing the manifest.
+    before, _ = documents.paragraph_blocks(expected["segments"])
+    after, _ = documents.paragraph_blocks(parsed)
+    removed, added = set(), set()
+    for old, new in zip(before, after, strict=True):
+        original = "".join(s["text"] for s in old).strip()
+        revised = "".join(s["text"] for s in new).strip()
+        if original != revised:
+            removed.add(original)
+            added.add(revised)
+    if (removed & added) - {""}:
+        fail("candidate_mismatch", "paragraph order differs from the approved plan")
+
+
 def plan_finding_ids(state: dict[str, Any]) -> set[str]:
     review = state["review"]
     return {finding["id"] for finding in review["findings"]} if review else set()
@@ -346,7 +402,7 @@ def gate_for_state(state: dict[str, Any]) -> dict[str, Any]:
             allowed = ["revise_plan", "cancel"]
     elif stage == "execute":
         next_action = "execute_revision"
-        allowed = ["record_execution", "cancel"]
+        allowed = ["record_execution", "revise_plan", "cancel"]
     elif stage == "verify":
         next_action = "record_verification"
         allowed = ["record_verification", "cancel"]
@@ -407,7 +463,7 @@ def validate_state(state: Any, *, validate_documents: bool = True) -> dict[str, 
             )
     original = state["original_document"]
     current = state["current_document"]
-    for key in {"source_sha256", "manifest_sha256", "format"}:
+    for key in {"source_sha256", "format"}:
         if current[key] != original[key]:
             fail("invalid_state", f"current document {key} differs from original anchor")
 
@@ -546,9 +602,11 @@ def validate_state(state: Any, *, validate_documents: bool = True) -> dict[str, 
         if state["plan"] and execution["approved_plan_hash"] != state["plan"]["hash"]:
             fail("invalid_state", "workflow execution references a different plan")
         for reference_name in {"base_document", "candidate_document"}:
-            for key in {"source_sha256", "manifest_sha256", "format"}:
+            for key in {"source_sha256", "format"}:
                 if execution[reference_name][key] != original[key]:
                     fail("invalid_state", f"execution {reference_name} differs from original {key}")
+        if validate_documents and state["plan"]:
+            check_candidate(execution["base_document"], execution["candidate_document"], state["plan"])
 
     if state["verification"] is not None:
         validate_verification_payload(state["verification"], finding_ids, context="workflow state.verification")
@@ -563,10 +621,13 @@ def validate_state(state: Any, *, validate_documents: bool = True) -> dict[str, 
     require_string_list(state["blockers"], "workflow state.blockers")
     if not isinstance(state["history"], list):
         fail("invalid_state", "workflow state.history must be an array")
+    current_manifest = original["manifest_sha256"]
     for index, event in enumerate(state["history"], start=1):
+        promoted = isinstance(event, dict) and event.get("action") in ("accept", "reject") and "promoted_manifest" in event
         event = require_exact_keys(
             event,
-            {"seq", "action", "stage_before", "stage_after", "cycle", "plan_version", "plan_hash"},
+            {"seq", "action", "stage_before", "stage_after", "cycle", "plan_version", "plan_hash"}
+            | ({"promoted_manifest"} if promoted else set()),
             f"workflow state.history[{index}]",
         )
         if event["seq"] != index:
@@ -579,6 +640,10 @@ def validate_state(state: Any, *, validate_documents: bool = True) -> dict[str, 
             require_int(event["plan_version"], f"workflow history event {index}.plan_version", minimum=1)
         if event["plan_hash"] is not None:
             require_string(event["plan_hash"], f"workflow history event {index}.plan_hash")
+        if promoted:
+            current_manifest = require_string(event["promoted_manifest"], "promoted manifest")
+    if current["manifest_sha256"] != current_manifest:
+        fail("invalid_state", "current structure differs from the latest verified promotion")
 
     if state["stage"] == "review" and any(
         value is not None for value in (state["review"], state["plan"], state["approval"], state["execution"], state["verification"])
@@ -673,6 +738,8 @@ def append_event(state: dict[str, Any], action: str, stage_before: str) -> None:
             "plan_hash": plan["hash"] if plan else None,
         }
     )
+    if action in {"accept", "reject"}:
+        state["history"][-1]["promoted_manifest"] = state["current_document"]["manifest_sha256"]
     state["revision"] += 1
 
 
@@ -694,6 +761,7 @@ def apply_revise_plan(state: dict[str, Any], payload: dict[str, Any]) -> None:
     body = validate_plan_body(payload, plan_finding_ids(state), "plan revision payload")
     version = state["plan"]["version"] + 1 if state["plan"] else 1
     state["plan"] = build_plan(body, version)
+    state["stage"] = "plan"
     state["approval"] = None
     state["execution"] = None
     state["verification"] = None
@@ -712,6 +780,7 @@ def apply_approve_plan(state: dict[str, Any], payload: dict[str, Any]) -> None:
     pending = [item["id"] for item in plan["items"] if item["disposition"] == "pending"]
     if pending:
         fail("pending_plan_items", f"plan contains undecided items: {pending}")
+    planned_document(state["current_document"], plan)
     state["approval"] = {
         **deepcopy(approval),
         "base_content_sha256": state["current_document"]["content_sha256"],
@@ -731,10 +800,6 @@ def apply_record_execution(state: dict[str, Any], payload: dict[str, Any]) -> No
     if execution["base_content_sha256"] != approval["base_content_sha256"]:
         fail("stale_document", "execution base does not match the approved document")
     candidate = document_reference(Path(require_string(execution["candidate_document"], "execution payload.candidate_document")))
-    original = state["original_document"]
-    for key in {"source_sha256", "manifest_sha256", "format"}:
-        if candidate[key] != original[key]:
-            fail("candidate_mismatch", f"candidate {key} differs from the original document anchor")
     if not isinstance(execution["item_results"], list):
         fail("invalid_payload", "execution payload.item_results must be an array")
     included = [item["id"] for item in state["plan"]["items"] if item["disposition"] == "include"]
@@ -750,6 +815,9 @@ def apply_record_execution(state: dict[str, Any], payload: dict[str, Any]) -> No
     require_unique(result_ids, "execution result plan item IDs")
     if set(result_ids) != set(included):
         fail("invalid_payload", f"execution results must cover included plan items exactly: {included}")
+    structural = {item["id"] for item in state["plan"]["items"] if "paragraph_edit" in item}
+    if any(item["plan_item_id"] in structural and item["status"] != "applied" for item in normalized_results):
+        fail("invalid_payload", "revise the plan before skipping a paragraph edit")
     state["execution"] = {
         "cycle": state["cycle"],
         "approved_plan_hash": approval["plan_hash"],
@@ -930,6 +998,7 @@ def render_plan(state: dict[str, Any]) -> str:
                 f"- Findings: {', '.join(item['finding_ids']) or 'none'}",
                 f"- Locators: {', '.join(item['locators'])}",
                 f"- Operation: {item['operation']}",
+                *([f"- Paragraph edit: `{json.dumps(item['paragraph_edit'])}`"] if "paragraph_edit" in item else []),
                 f"- Expected effect: {item['expected_effect']}",
                 f"- Preserve: {', '.join(item['preserve'])}",
                 f"- Risk / recommendation: {item['risk']} / {item['recommendation']}",
@@ -1098,6 +1167,16 @@ def run_gate(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
     return str(state_path(workspace)), command_summary(workspace, state)
 
 
+def run_prepare(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
+    state = load_state(Path(args.workspace))
+    if state["stage"] != "execute":
+        fail("invalid_transition", "prepare requires an approved plan in the execute stage")
+    document = planned_document(state["current_document"], state["plan"])
+    output = Path(args.output)
+    documents.write_atomic(output, documents.dump_artifact(document), overwrite=False)
+    return str(output.resolve()), documents.document_summary(document)
+
+
 def run_apply(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
     workspace = Path(args.workspace).resolve()
     state = load_state(workspace)
@@ -1112,7 +1191,6 @@ def run_apply(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
     stage_before = updated["stage"]
     APPLIERS[action](updated, payload)
     append_event(updated, action, stage_before)
-    validate_state(updated)
     persist_state_and_views(workspace, updated, overwrite_state=True)
     return str(state_path(workspace)), command_summary(workspace, updated)
 
@@ -1153,6 +1231,9 @@ def build_parser() -> argparse.ArgumentParser:
     init = subparsers.add_parser("init", help="initialize an empty workflow workspace")
     init.add_argument("--document", required=True, help="fresh document artifact")
     init.add_argument("--workspace", required=True, help="new or empty workflow directory")
+    prepare = subparsers.add_parser("prepare", help="apply approved paragraph edits to a fresh working artifact")
+    prepare.add_argument("--workspace", required=True, help="workflow directory")
+    prepare.add_argument("--output", required=True, help="new working artifact")
     for command in ("gate", "validate", "render"):
         subparser = subparsers.add_parser(command, help=f"{command} the workflow")
         subparser.add_argument("--workspace", required=True, help="workflow directory")
@@ -1171,6 +1252,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         runners: dict[str, Callable[[argparse.Namespace], tuple[str, dict[str, Any]]]] = {
             "init": run_init,
             "gate": run_gate,
+            "prepare": run_prepare,
             "apply": run_apply,
             "validate": run_validate,
             "render": run_render,

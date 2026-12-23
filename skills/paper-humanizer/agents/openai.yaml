@@ -1,4 +1,4 @@
 interface:
   display_name: "Paper Humanizer"
   short_description: "Review and humanize prose through controlled revision"
-  default_prompt: "Use $paper-humanizer to review or humanize this prose while preserving its meaning, information, voice, and structure; use the interactive gated workflow for a full rewrite."
+  default_prompt: "Use $paper-humanizer to review or revise this prose. Preserve meaning, evidence, voice, and section hierarchy. Adjust paragraph flow where needed and obtain plan approval before a full rewrite."
