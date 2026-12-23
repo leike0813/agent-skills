@@ -101,7 +101,7 @@ Treat all of these as immutable:
 - `manifest_sha256`;
 - the existing `analysis` object, which the `analyze` command replaces.
 
-Do not add, remove, split, join, or reorder segments. Do not copy a new checksum into a changed protected segment. The manifest deliberately permits prose-text edits while detecting immutable-structure changes.
+Never edit the segment array, structural fields, or checksums by hand. Use the approved workflow for paragraph changes.
 
 After any prose edit, `analysis.content_sha256` is stale. `validate` and `render` reject stale analysis. Run `analyze` to a new artifact first.
 
@@ -169,22 +169,31 @@ With no eligible sentences, numeric statistics are null. With fewer than five, `
 
 `content_sha256` binds analysis to the current segment text and effects. A prose edit changes the expected hash.
 
+## Approved paragraph operations
+
+Only `full_workflow.py prepare` builds a working document from an approved plan. The source metadata stays fixed. The runtime applies included `paragraph_edit` objects in plan order using base IDs, then parses the resulting text to refresh locators, segment IDs, the manifest, and sentence analysis. Use those fresh IDs for the wording pass.
+
+- A paragraph is a block delimited by protected blank-line separators or document edges. An anchor identifies its containing block. Move ordinary prose with its inline citations, math, and links intact. Headings remain in place. Mark a move across recognized section headings with `cross_section: true` only after explicit approval. Check plain-text section boundaries manually.
+- Keep fixed blocks such as lists, tables, code fences, metadata, and environment boundaries out of the move path. A block that also contains a heading or fixed syntax cannot serve as a prose anchor.
+- Merge joins the next ordinary paragraph with a space. Split at a natural boundary inside a prose segment. Count Unicode characters from its start, excluding surrounding syntax. Leave text on both sides. Avoid splitting inside a quotation or separating a claim from its support. Complex inline wrappers can block a split.
+- After restructuring, check the text around the affected boundaries. Do not use prose substitutions to imitate a move. If the parser cannot preserve the protected syntax, revise the plan or leave the passage unchanged.
+
 ## Editing cycle
 
 1. Extract the exact source to a new artifact.
 2. Confirm the success envelope and inspect parser warnings.
 3. Review eligible `prose` segments. Keep all protected content untouched.
-4. In full mode, edit approved prose text fields only when the workflow gate returns `execute_revision` for the current plan hash and base content hash.
+4. In full mode, run `prepare` only when the gate returns `execute_revision`. Apply separate approved wording edits to the prepared prose fields.
 5. Analyze the edited artifact to a new path.
 6. Validate the analyzed artifact.
-7. Render it to a new output path.
-8. Compare the output's structure and protected content with the source, then run the semantic preservation check against both the immediate base and the original source anchor.
+7. Record execution and verify against the approved structure, immediate base, and original source.
+8. After successful verification, render to a new output path and check the delivered document.
 
 ## Full-mode candidate chains
 
 `scripts/full_workflow.py` stores workflow state separately from this document artifact. Do not add findings, plan decisions, approvals, verification, or acceptance fields to the document schema.
 
-Each full-mode execution starts from the `current_document` returned by the workflow state and produces a fresh analyzed candidate artifact. The workflow runtime checks that every candidate retains the original source hash, manifest, and format. After a user rejects a verified candidate, that candidate becomes the next cycle's base; the first extracted document remains the semantic-drift anchor for every verification round.
+Each execution starts from `current_document`. The candidate must retain the original source hash and format and match the manifest produced by replaying the approved operations. Without structural edits the current manifest stays fixed. After rejection the verified candidate becomes the next base. Failed verification keeps the pre-execution base. Use the first extracted document for every semantic check.
 
 Document validation proves deterministic structure and analysis integrity. It does not prove that edits match the approved plan or preserve meaning; the full workflow's LLM verification and state gate own those checks.
 
@@ -201,6 +210,7 @@ No-op extraction followed by rendering must reproduce the original UTF-8 bytes, 
 | `invalid_artifact_json`, `invalid_schema` | Artifact is not the exact JSON-compatible contract | Return to a valid extracted artifact and reapply prose-only edits |
 | `protected_content_changed` | Protected text differs from its checksum | Restore it from the extracted artifact; do not regenerate the checksum |
 | `invalid_manifest` | Segment order or immutable metadata changed | Restore the original structure and reapply prose-only edits |
+| `invalid_structure` | Ineligible anchor, unsafe boundary, or missing section permission | Revise the operation and seek fresh approval |
 | `stale_analysis` | Prose changed after the last analysis | Run `analyze`, then validate the new artifact |
 
 If a command returns `internal_error`, preserve the input and artifact, report the command and error envelope, and stop. Do not render manually or claim statistics that the engine did not produce.

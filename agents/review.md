@@ -19,7 +19,7 @@ Read `references/diagnostic-guidance.md` and `references/document-yaml-contract.
 Record:
 
 - input form and format: pasted text or file; plain, Markdown, Quarto, or LaTeX;
-- language mix and genre, when identifiable;
+- target language of each passage, genre, discipline, and any supplied venue requirements;
 - requested coverage and user exclusions;
 - eligible prose and protected regions;
 - locator system;
@@ -37,7 +37,7 @@ Stop and request the smallest missing input when the text is unavailable, unread
 
 ## 2. Build the document and coverage ledger
 
-Use `scripts/document_pipeline.py extract` for every file. In full mode, also use it for pasted text by saving the exact input to a task-local temporary source outside the Skill package. Standalone review may handle simple pasted plain text directly only when protection and exact sentence counting remain reliable.
+Read the current version of each file in full and use `scripts/document_pipeline.py extract`. In full mode, also use it for pasted text by saving the exact input to a task-local temporary source outside the Skill package. Standalone review may handle simple pasted plain text directly only when protection and exact sentence counting remain reliable.
 
 Check the command envelope and continue only when `ok` is `true`. Build a coverage ledger for every eligible prose segment or paragraph. Resolve each entry as:
 
@@ -69,15 +69,19 @@ Complete every pass even after finding obvious issues.
 
 ### Pass A: information and claims
 
-Test patterns 1–6 and 34 for inflated significance, vague notability or attribution, participial pseudo-analysis, promotion, generic challenge/future movement, repetition, and zero-information expansion.
+Test patterns 1–6, 34, and 40–42. Check inflated claims, attribution, unsupported interpretation, promotion, generic outlooks, and repetition. In academic work, distinguish recommendations from results, trace cited facts to the question at hand, and check study identity before shortening repeated introductions.
 
 ### Pass B: words and syntax
+
+For an introduction, read through the research question before judging the opening under #38. If the reader lacks a connection between the setting and the problem, locate relevant source material in the suggestion. If none is available, specify the missing context as an unresolved item. Do not flag a language preference alone or assume that an excerpt is the start of the paper.
 
 Test patterns 7–13, 23–24, 26–28, 35, 38, and 39. Confirm a mechanism rather than matching watched words. Check whether academic framing delays the concrete claim and whether the prose erases a stance that the source or genre requires.
 
 ### Pass C: organization and formatting
 
-Test patterns 15–20, 25, 29–30, and 36. Compare headings, paragraphs, lists, openings, and conclusions. Preserve real navigation, taxonomy, comparison, and required genre structure.
+Test patterns 15–20, 25, 29–30, 36, and 43. Compare headings, paragraphs, lists, openings, and conclusions. Identify what each paragraph contributes. Check whether a repeated template separates evidence, qualifications, or explanations. Preserve navigation, taxonomy, comparison, and required genre structure.
+
+For a proposed reorder, use the finding's `evidence` to locate the interrupted question and answer. Read the proposed joins for changed attribution or implied inference. If a safe order depends on missing evidence, report the uncertainty and leave the passage in place.
 
 ### Pass D: rhythm and rhetoric
 
@@ -137,6 +141,8 @@ Assign `RP-001`, `RP-002`, and so on. Group findings only when they share one ed
 
 Use a conservative default. Mark an item `pending` when it needs user judgment or missing context. Never add stance, evidence, disagreement, limitations, or surprise absent from the source. A missing author voice may become an edit only when existing wording or user input supplies the stance; otherwise keep it unresolved.
 
+For a structural change, identify the affected paragraphs by section, opening words, and base segment IDs. Give the old and proposed order or boundary in `operation`, the problem and how the move addresses it in `expected_effect`, and the links to preserve in `preserve`. Name both sections and obtain explicit agreement before including a cross-section move. A general request for smoother prose does not authorize it. In standalone review, give this reasoning in the finding's `suggestion` without creating a plan.
+
 ## 7. Full-mode structured payload
 
 Write a JSON object to a task-local payload file. JSON is the supported YAML 1.2 subset. Use exactly these top-level keys:
@@ -195,7 +201,7 @@ A finding object uses exactly:
 }
 ```
 
-A plan item uses exactly:
+A wording edit uses these fields:
 
 ```json
 {
@@ -210,6 +216,17 @@ A plan item uses exactly:
   "disposition": "include"
 }
 ```
+
+For a structural item add exactly one `paragraph_edit` object. Use a separate item for any wording change, including a revised transition.
+
+| Action | Example value of `paragraph_edit` |
+|---|---|
+| Move the paragraph containing one segment before another | `{"move":"seg-000005","before":"seg-000001"}` |
+| Move after a paragraph in a different section | `{"move":"seg-000001","after":"seg-000009","cross_section":true}` |
+| Merge a paragraph with the following one | `{"merge":"seg-000003"}` |
+| Split after 24 Unicode characters in a prose segment | `{"split":"seg-000004","offset":24}` |
+
+Use the current base IDs throughout. Evaluate included items in plan order, so a merge uses the next paragraph at that step. Check feasibility against the paragraph rules in `references/document-yaml-contract.md`. Record ambiguous boundaries or unsupported moves as unresolved.
 
 ## 8. Deliver the review
 
