@@ -9,7 +9,7 @@ metadata:
 
 # Paper Humanizer
 
-Remove recognizable AI-writing patterns without replacing the author's text with a generic idea of “good writing.” Style is evidence for revision, not proof of authorship.
+Remove recognizable AI-writing patterns without replacing the author's text with a generic idea of “good writing.” Style cues guide revision; they never prove authorship.
 
 ## Non-negotiable invariants
 
@@ -79,9 +79,9 @@ When the user requests substantive editing alongside humanization, keep the scop
 
 AI prose enlarges ordinary facts into claims about importance. Replace the ceremony with the concrete fact already present. Keep a significance claim when evidence, attribution, or the author's argument supports it.
 
-> Before: The registry stands as a testament to the region's enduring commitment to conservation.
+> Before: Founded in 1998, the registry lists 412 wetlands, standing as a testament to the region's enduring commitment to conservation.
 >
-> After: The registry reflects the region's long-standing commitment to conservation.
+> After: Founded in 1998, the registry lists 412 wetlands.
 
 ### 2. Notability claims through vague media coverage
 
@@ -135,6 +135,10 @@ State the positive claim directly or write the trailing fragment as a real claus
 
 **In academic writing:** Keep real corrections and distinctions, even across sentences. Check hypothetical objections and discarded alternatives for a genuine tradeoff or a competing interpretation. Remove only empty framing.
 
+> Before: This change is not merely cosmetic; it reduces memory use by 18%.
+>
+> After: This change reduces memory use by 18%.
+>
 > Keep: The sensor did not fail. Its power supply failed.
 
 ### 10. Rule-of-three overuse
@@ -297,41 +301,31 @@ Restore or clarify stance only when the source or explicit user input already su
 
 **Watch for:** requires further investigation, should be combined with, needs validation, deserves attention, warrants exploration, 需要调查, 应进一步检测, merits consideration.
 
-**Problem:** AI shifts from analyzing what evidence shows to prescribing what researchers should do next, especially in discussion or analysis sections.
+AI prose often shifts from stating what the evidence shows to prescribing what researchers should do next, especially in analysis or discussion sections. Check whether a generic prescription obscures a stated finding. Keep genuine recommendations, including those in a discussion. If only a recommendation is present, preserve it and leave any missing evidence unresolved.
 
-Check whether a generic prescription obscures a stated finding. Keep genuine recommendations, including those in a discussion. If only a recommendation is present, preserve it and leave any missing evidence unresolved.
-
-> Before: It is important to note that the correlation requires validation across wind farms.
+> Before: The correlation held at Site A (r = 0.62), which merits further investigation and warrants careful consideration across future studies.
 >
-> After: The correlation requires validation across wind farms.
+> After: The correlation held at Site A (r = 0.62).
 
 ### 41. Facts without argumentative function
 
 **Watch for:** Literature facts, methods, or data presented without explaining what they prove, solve, or clarify for this paper's question.
 
-**Problem:** AI includes material because sources mention it, not because it advances the argument.
-
-Keep survey lists and method details. When an existing explanation is separated from its evidence, bring them together if safe. If the link is missing, leave the fact intact and flag the gap for the author. Never supply an inference.
+AI prose often inserts cited material because sources mention it rather than to advance the argument. Keep survey lists and method details. When an existing explanation is separated from its evidence, bring them together if safe. If the link is missing, leave the fact intact and flag the gap for the author. Never supply an inference.
 
 > Source: Smith et al. (2020) detected subsurface anomalies in concrete towers with ground-penetrating radar. Accuracy was 85% in controlled tests.
 >
-> Review: Retain the method, target, attribution, accuracy, and test conditions. If the paper needs a comparison with visual inspection, ask for that evidence.
+> Review: Retain the method, target, attribution, accuracy, and test conditions. Flag the missing link to this paper's question and ask the author what role the result plays.
 
 ### 42. Repetitive study introductions
 
 **Watch for:** The same study re-introduced with full author names and methods in multiple sections, creating the impression of multiple independent sources.
 
-**Problem:** AI fragments one study to fit categorical sections.
-
-Shorten an introduction only when the source establishes study identity and the antecedent remains clear after any move. Keep all required citations and new methods or results.
-
-> Matching authors and years alone do not establish that two experiments belong to one study.
+AI prose often splits one study across categorical sections and re-introduces it each time. Shorten a repeated introduction only when the source confirms that both passages refer to the same study and the antecedent stays clear after any move; matching authors and years alone are not enough. Keep all required citations and any new methods or results.
 
 ### 43. Template-driven paragraphs in academic writing
 
-**Problem:** Paragraphs exist to fill a template slot rather than answer a specific question. They serve structural symmetry without argumentative purpose.
-
-**Diagnostic:** What question does each adjacent paragraph answer? Read the questions in sequence. A repeated introduction may separate an answer from its qualification. Recommend a move only when you can identify the interruption and explain what the new order clarifies. Preserve parallel accounts that let readers compare studies on the same terms.
+Some paragraphs fill a template slot instead of answering a specific question. Ask what question each adjacent paragraph answers and read those questions in sequence. A repeated introduction may separate an answer from its qualification. Recommend a move only when you can identify the interruption and explain what the new order clarifies. Preserve parallel accounts that let readers compare studies on the same terms.
 
 In reference mode, focus on symptoms: mechanical topic-support-conclusion structure, generic transitions between template slots, material included only for categorical completeness. Do not remove legitimately required sections (standard methods descriptions, IRB statements, funding disclosures).
 

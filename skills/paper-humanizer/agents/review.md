@@ -209,7 +209,7 @@ A wording edit uses these fields:
   "finding_ids": ["PH-001"],
   "locators": ["P1 S1"],
   "operation": "Restore the simple copula.",
-  "expected_effect": "Remove formulaic inflation.",
+  "expected_effect": "Use the plain verb without changing meaning.",
   "preserve": ["the proposition"],
   "risk": "low",
   "recommendation": "include",

@@ -179,7 +179,7 @@ Do not render the public output yet. Record execution with:
     {
       "plan_item_id": "RP-001",
       "status": "applied",
-      "note": "The bounded operation was applied."
+      "note": "Replaced 'serves as' with 'is' in P1 S1."
     }
   ]
 }
@@ -279,7 +279,7 @@ Use exactly:
     {
       "finding_id": "PH-001",
       "status": "resolved",
-      "note": "The approved mechanism is absent."
+      "note": "The flagged copula avoidance is gone; the claim is unchanged."
     }
   ],
   "new_findings": [],

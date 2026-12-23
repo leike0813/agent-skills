@@ -85,7 +85,7 @@ Compare the ending with the preceding evidence. Generic resilience, bright-futur
 
 First identify what the genre permits and what the source already claims. A methods section may appropriately suppress the actor; a discussion or argumentative essay may need the author's stated interpretation to remain visible.
 
-Flag stance erasure only when local or document-level evidence shows that an existing judgment has been converted into anonymous, uniformly cautious prose. The absence of `I` or `we` alone is not evidence. A safe intervention can restore an actor, judgment verb, or evidence-matched assertion already supported by the source or explicit user input. If the needed view, disagreement, limitation, surprise, or cognitive history is absent, record the item as unresolved and request author input. Never manufacture it as a humanizing device.
+Flag stance erasure only when local or document-level evidence shows that an existing judgment has been converted into anonymous, uniformly cautious prose. The absence of `I` or `we` alone is not evidence. A safe intervention can restore an actor, judgment verb, or evidence-matched assertion already supported by the source or explicit user input. If the needed view, disagreement, limitation, surprise, or reasoning is absent, record the item as unresolved and request author input. Never manufacture it as a humanizing device.
 
 ### Academic argument and evidence probes
 
@@ -248,7 +248,7 @@ The second sentence is not a duplicate. It narrows the population and adds an ex
 
 > The archive contains 1,842 letters, underscoring its crucial role as an enduring testament to local memory.
 
-The count is concrete; the rest stacks unsupported significance. A safe suggestion is to retain the count and delete the evaluative tail, unless the document later argues for that cultural role.
+The count is concrete; the rest stacks unsupported significance. A safe suggestion is to retain the count and delete the evaluative tail, unless the document later argues for that cultural role. Safe rewrite when no such argument follows: “The archive contains 1,842 letters.”
 
 ### Functional passive voice
 
@@ -266,9 +266,9 @@ Similar sentence lengths arise from imperative protocol steps. The run is not an
 
 Suppose the supplied material states that offshore turbine inspections depend on access by vessel and the paper studies how to identify tower cracks between visits. Two possible openings keep both facts:
 
-> 海上风电机组的现场巡检受船舶通行条件限制。两次巡检之间如何识别塔筒裂纹，是本文研究的问题。
+> 海上风电机组的现场巡检受船舶通行条件限制。本文研究如何在两次巡检之间识别塔筒裂纹。
 
-> We study how to identify tower cracks between offshore turbine inspections. On-site inspections depend on whether vessels can reach the turbines.
+> We study how to identify tower cracks between offshore turbine inspections, which depend on vessel access.
 
 Keep a broader English opening when it defines the study population or the venue requires it. A Chinese methods paper may also open directly with a well-defined problem. Preserve the author's voice and follow the brief.
 
@@ -280,15 +280,15 @@ If the next sentence gives the same background more concretely, compress the rep
 
 ### No one takes the denied position
 
-> Some might ask why this matters. The measured displacement exceeded the design limit.
+> This is not merely a minor drift. The measured displacement exceeded the design limit.
 
-When no question is being answered, the staged objection can go. Keep a real objection, a disputed hypothesis, or a negative finding even when its wording resembles a stock contrast.
+When nobody in the discussion claims the drift is minor, the denied strawman adds nothing and can go. Keep a real objection, a disputed hypothesis, or a negative finding even when its wording resembles a stock contrast.
 
 ### Empty lesson after evidence
 
 > The towers cooled at 1.1 °C per hour. This illustrates the importance of thermal stability.
 
-The first sentence supplies evidence. The second names a generic lesson without explaining what follows, where the claim applies, or how it advances the argument. Remove it only when the surrounding text supplies no supported interpretation, and do not replace it with another moral.
+The first sentence supplies evidence. The second states a generic moral without tying the cooling rate to any claim in the paper. Remove it only when the surrounding text supplies no supported interpretation, and do not replace it with another moral.
 
 ### Association at its evidential strength
 
