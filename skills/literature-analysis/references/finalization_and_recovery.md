@@ -19,7 +19,7 @@ LLM/agent owns:
 
 ## Finalization Contract
 
-`finalize_outputs` 只从 DB 读取：
+`finalize_outputs` 由 runtime 读取已持久化的数据和模板：
 
 - runtime paths 与 runtime templates
 - `literature_classification`（effective classification、profile、resolved rubric、source hash）
@@ -27,7 +27,7 @@ LLM/agent owns:
 - `literature_score`
 - `reference_items`
 - `literature_matching_metadata`
-- `citation_workset_items`、`citation_items`、`citation_timeline`、`citation_summary`、`citation_unmapped_mentions`、`citation_scope`
+- `citation_workset_items`、`citation_items`、`citation_timeline`、`citation_summary`、`citation_unmapped_mentions` 和 plan 保存的引文范围（`citation_scope`）
 
 It does not accept:
 
@@ -39,7 +39,7 @@ It does not accept:
 Formal render truth:
 
 - `digest.md` derives from persisted profile headings、`digest_slots` 与 `digest_section_summaries`。
-- digest section 标题与顺序来自 effective profile；非 zh/en 语言使用已持久化的 `digest_heading_translations`。
+- digest section 标题与顺序来自 effective profile；非 zh/en 语言使用运行输入中保存的 `digest_heading_translations`。
 - `references.json` derives from `reference_items` as a `source_reference_artifact.v1` object。
 - `citation_analysis.json` derives from citation tables as a `citation_analysis_artifact.v1` object。
 - `citation_analysis.json.summary` derives from `citation_summary`。

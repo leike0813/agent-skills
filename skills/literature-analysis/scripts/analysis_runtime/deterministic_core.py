@@ -1345,7 +1345,7 @@ def _resolve_db_citation_scope(
     lines: list[str],
 ) -> tuple[Scope | None, dict[str, Any], str | None]:
     if scope_row is None:
-        return None, {}, "section_scopes.citation_scope missing; gate should have blocked this action"
+        return None, {}, "stored citation_scope missing; gate should have blocked this action"
 
     metadata = _coerce_scope_metadata(
         scope_row.get("metadata", {}),
@@ -4209,10 +4209,7 @@ def _reference_quality_is_placeholder_title(normalized_title: str) -> bool:
 
 
 def _reference_quality_is_publication_metadata_only(normalized_title: str, content_tokens: list[str]) -> bool:
-    marker = _reference_quality_bibliographic_marker(normalized_title)
-    if marker is None:
-        return False
-    if len(content_tokens) <= 1:
+    if len(content_tokens) <= 1 and _reference_quality_bibliographic_marker(normalized_title) is not None:
         return True
     metadata_tokens = {
         "cvpr",
@@ -5258,7 +5255,7 @@ def _handle_persist_render_templates(args: argparse.Namespace) -> int:
         stored_language = str(inputs.get("language", "")).strip()
         target_language = normalized_payload["target_language"]
         if stored_language and stored_language != target_language:
-            message = f"target_language {target_language!r} does not match runtime_inputs.language {stored_language!r}"
+            message = f"target_language {target_language!r} does not match stored language {stored_language!r}"
             set_runtime_error(connection, "render_templates_failed", message, "stage_1_normalize_source")
             connection.commit()
             print(json.dumps({"error": {"code": "render_templates_failed", "message": message}}, ensure_ascii=False))
@@ -5323,7 +5320,7 @@ def _handle_normalize_source(args: argparse.Namespace) -> int:
             "warnings": [],
             "error": {
                 "code": "normalize_source_failed",
-                "message": "runtime_inputs.source_path missing; gate should have blocked normalize_source",
+                "message": "stored source_path missing; gate should have blocked normalize_source",
             },
         }
         print(json.dumps(payload, ensure_ascii=False))
@@ -5374,7 +5371,7 @@ def _dispatch_source(
         "error": None,
     }
     if not source_path.exists():
-        missing_message = "runtime_inputs.source_path missing; gate should have blocked normalize_source"
+        missing_message = "stored source_path missing; gate should have blocked normalize_source"
         if not str(source_path):
             error = {"code": "normalize_source_failed", "message": missing_message}
         else:
@@ -7039,7 +7036,7 @@ def _handle_prepare_citation_workset(args: argparse.Namespace) -> int:
             print(json.dumps({"workset_path": "", "error": {"code": "citation_scope_failed", "message": "normalized source missing"}}, ensure_ascii=False))
             return 2
         if "scope" in payload:
-            message = "prepare_citation_workset no longer accepts scope override payload; use section_scopes.citation_scope from DB"
+            message = "prepare_citation_workset no longer accepts scope override payload; use stored citation_scope from DB"
             set_runtime_error(connection, "citation_scope_failed", message, "stage_6_citation")
             connection.commit()
             print(json.dumps({"workset_path": "", "error": {"code": "citation_scope_failed", "message": message}}, ensure_ascii=False))
@@ -7454,7 +7451,7 @@ def _render_public_artifacts(db_path: Path) -> dict[str, Any]:
         )
         source_path = inputs.get("source_path", "")
         if not source_path:
-            raise RuntimeError("runtime_inputs.source_path missing")
+            raise RuntimeError("stored source_path missing")
         output_root = runtime_paths.output_dir.resolve()
 
         digest_context = build_digest_render_context(connection)

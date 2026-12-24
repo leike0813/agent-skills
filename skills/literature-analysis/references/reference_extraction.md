@@ -10,7 +10,7 @@ Prepare:
 python scripts/run_analysis.py persist_references --db-path "<db_path>"
 ```
 
-Prepare 只读取 DB 中的 `source_documents.normalized_source` 和 `section_scopes.references_scope`。stdout 只输出摘要、路径和小型契约；大型 work packages 写入 `.literature_analysis_tmp/agent_work/` 下的 manifest / batch JSON 文件：
+Prepare 由 runtime 按已保存的 `references_scope` 读取标准化正文。stdout 只输出摘要、路径和小型契约；大型 work packages 写入 `<tmp_dir>/agent_work/` 下的 manifest / batch JSON 文件：
 
 - `reference_core_review_manifest_path`
 - `reference_core_batch_paths`
@@ -32,11 +32,11 @@ Prepare 只读取 DB 中的 `source_documents.normalized_source` 和 `section_sc
 
 Runtime 生成确定性 entries/candidates 后、写出 split review packages 前，按有效标识符执行 API cascade：
 
-1. 有效标识符优先使用 `runtime_inputs.identifier`；否则读取 analysis plan 的 `source_identity`。
+1. 有效标识符优先使用 初始化时保存的 `identifier`；否则读取 analysis plan 的 `source_identity`。
 2. DOI 调用 Crossref CSL JSON；仍有未解决条目时调用 Semantic Scholar references。arXiv 只调用 Semantic Scholar。
 3. Runtime 规范化 provider 记录，以 DOI/arXiv 精确匹配优先，再做唯一的高置信 title match。Semantic Scholar 中含规范化 arXiv ID 的非精确 title candidate 使用 `0.95` 阈值；其他 provider/title candidate 使用 `0.90`；mutual-best margin 均为 `0.05`。
 4. 自动接受的记录必须包含 title、至少一位 author 与 year，并保留本地 `entry_index`、`raw`、顺序和 parse candidate。
-5. Provider 额外、乱序、冲突、模糊或不完整记录只写入 `.literature_analysis_tmp/reference_api_audit.json`。
+5. Provider 额外、乱序、冲突、模糊或不完整记录只写入 `<tmp_dir>/reference_api_audit.json`。
 6. 未解决条目组成 `reference_core_required_coverage_keys`；全部解决时直接进入 citation，不要求 core 或 metadata payload。
 7. 每个 suspect block 通过 `entry_indexes` 映射本地条目。仅当映射条目全部 accepted 时省略该块；部分 accepted 时仍把完整 `source_text`、`current_fragments`、`accepted_reference_keys` 和 `unresolved_reference_keys` 写入一个 split package。
 8. Split submit 只覆盖外部化的块。Runtime 为已省略的 fully-accepted 块补入保留决策；若提交改变边界，旧 resolution 失效，同一来源标识的 provider cache 用于重新匹配新 entries。
@@ -46,7 +46,7 @@ Runtime 生成确定性 entries/candidates 后、写出 split review packages �
 Submit:
 
 ```bash
-python scripts/run_analysis.py persist_references --db-path "<db_path>" --payload-file references.json
+python scripts/run_analysis.py persist_references --db-path "<db_path>" --payload-file "<tmp_dir>/references_core.json"
 ```
 
 Core submit payload:
@@ -197,7 +197,7 @@ Return JSON with reference_reviews[] only.
 For each package, choose selected_parse_pattern from the allowed list, then provide authors, title, publication_year, and review_notes.
 Do not include metadata. Reference Metadata Evidence Review happens in the next metadata_evidence_packages round.
 Do not include raw text, confidence, database IDs, renderer fields, or entries outside this batch.
-If file writing is available, write the draft to suggested_draft_output_path and return that path.
+Follow the batch subagent_prompt for writing and checking the draft at suggested_draft_output_path.
 Do not write DB, run runtime commands, submit payloads, modify stable keys, or generate final artifacts.
 ```
 
@@ -250,7 +250,7 @@ No web search. Do not use Crossref, arXiv, Google Scholar, Zotero, Semantic Scho
 Do not infer venue from general knowledge, guess DOI from title, or guess publisher/venue from author/year.
 If the information is not visible in the batch JSON file, return no_local_evidence. Do not search.
 Do not write DB or final artifacts. Return only the batch draft.
-If file writing is available, write the draft to suggested_draft_output_path and return that path.
+Follow the batch subagent_prompt for writing and checking the draft at suggested_draft_output_path.
 Do not run runtime commands, submit payloads, or modify stable keys.
 ```
 
@@ -543,7 +543,7 @@ Public `references.json` is rendered from `reference_items` as a `source_referen
 - `extraction` is `null` or `{raw, confidence}`.
 - `bibliography` requires `title`, `authors`, and `year`; rich fields use the artifact schema whitelist.
 - `matching` only carries evidenced `DOI`, `url`, `ISBN`, `ISSN`, and `citekey`; a missing citekey is valid and is never derived from numbering.
-- `ref_index`, workset keys, and parse/debug fields stay internal; parse candidate audit lives in `.literature_analysis_tmp/reference_parse_audit.json`.
+- `ref_index`, workset keys, and parse/debug fields stay internal; parse candidate audit lives in `<tmp_dir>/reference_parse_audit.json`.
 - `sourceReferenceId` is an opaque runtime identity. For the same persisted reference row it stays stable across core/metadata resubmission, `finalize_outputs`, and DB reopen. Re-extraction clears the old rows and produces a new ID generation.
 
 The agent never edits the public artifact directly.

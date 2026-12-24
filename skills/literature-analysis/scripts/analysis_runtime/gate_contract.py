@@ -51,7 +51,7 @@ def _local_next_action(raw_next_action: str) -> str:
 def _execution_note(next_action: str) -> str:
     notes = {
         "init_runtime": "Initialize runtime paths, templates, DB state, source hash, and normalized source.",
-        "persist_literature_classification": "Read normalized source and submit discipline labels, research profile, confidence and reason; use general when uncertain.",
+        "persist_literature_classification": "Read normalized source via the SKILL.md SQLite SSOT example and submit discipline labels, research profile, confidence and reason; use general when uncertain.",
         "persist_analysis_plan": "Persist outline_nodes, references_scope, citation_scope, source_identity, and literature_matching_metadata in one structured payload.",
         "persist_digest": "Persist structured digest_slots, section_summaries, and optional representative_image only.",
         "persist_literature_score": "Prepare or submit the runtime-generated scoring review draft; edit only the listed semantic fields and let runtime locate evidence and compute all scores.",
@@ -155,7 +155,7 @@ def _missing_prerequisites(connection: Any, next_action: str) -> list[str]:
     source_doc = runtime_db.fetch_source_document(connection, "normalized_source")
     state = runtime_db.fetch_workflow_state(connection) or {}
     if next_action != "init_runtime" and not source_doc:
-        missing.append("source_documents.normalized_source")
+        missing.append("source_documents[doc_key='normalized_source']")
     score_only = runtime_db.is_score_only(connection)
     if next_action not in {"init_runtime", "persist_literature_classification"}:
         try:
@@ -164,14 +164,14 @@ def _missing_prerequisites(connection: Any, next_action: str) -> list[str]:
             missing.append("literature_classification")
     if not score_only and next_action == "persist_literature_score":
         if not runtime_db.has_action_receipt(connection, "persist_digest"):
-            missing.append("action_receipts.persist_digest")
+            missing.append("action_receipts[action_name='persist_digest']")
     if not score_only and next_action in {"persist_digest", "persist_references", "persist_citation_analysis", "finalize_outputs"}:
         if not runtime_db.has_outline_nodes(connection):
             missing.append("outline_nodes")
         if not runtime_db.fetch_section_scope(connection, "references_scope"):
-            missing.append("section_scopes.references_scope")
+            missing.append("section_scopes[scope_key='references_scope']")
         if not runtime_db.fetch_section_scope(connection, "citation_scope"):
-            missing.append("section_scopes.citation_scope")
+            missing.append("section_scopes[scope_key='citation_scope']")
     if not score_only and next_action in {"persist_references", "persist_citation_analysis", "finalize_outputs"}:
         if runtime_db.fetch_literature_score(connection) is None:
             missing.append("literature_score")

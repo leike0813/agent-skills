@@ -49,7 +49,7 @@ def _citation_prompt() -> str:
         "Each review must include citation_work_key, topic, usage, role_in_context, keywords, summary, and optional key_reference_reason. "
         "Do not include ref_index, function, mentions, is_key_reference, timeline buckets, or timeline ref indexes. "
         "Subagents do not write timeline_summaries or the global summary. "
-        "If file writing is available, write the draft to suggested_draft_output_path and return that path. "
+        f"{agent_work.DRAFT_OUTPUT_GUIDANCE} "
         "Do not write DB, run runtime commands, submit payloads, modify citation_work_key, or generate final artifacts."
     )
 

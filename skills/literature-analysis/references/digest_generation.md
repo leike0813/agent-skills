@@ -18,7 +18,7 @@ LLM/agent owns:
 - 非 zh/en 语言时翻译六个固定标题键。
 - 基于文本证据判断 representative image。
 
-不要用临时脚本生成摘要、拆分章节、选择代表图或拼最终 Markdown。脚本只序列化已经审核的 payload 或调用 `run_analysis.py`。
+不要用临时脚本生成摘要、拆分章节、选择代表图或拼最终 Markdown。按 SKILL.md「SQLite SSOT」读取正文后，脚本只负责保存、检查已审核的 payload 或调用 `run_analysis.py`。
 
 ## Structured Payload
 
