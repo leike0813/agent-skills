@@ -14,7 +14,7 @@ Prompt payload 只读取：
 `source_path` 约束：
 
 - 不得用用户声称的扩展名覆盖内容判断。
-- 后续阶段不得重新读取任意 source 文件；只能读 DB 中的 `source_documents.normalized_source`。
+- 后续阶段不得重新读取任意 source 文件；按 SKILL.md「SQLite SSOT」读取标准化正文。
 - `source.md`、`source_meta.json`、workset exports 都是审计副产物，不是过程真源。
 
 ## LLM And Script Responsibilities
@@ -23,7 +23,7 @@ Script/runtime owns:
 
 - Source type detection、PDF/Markdown/LaTeX normalization、`.bib` append、UTF-8 decoding、input hash、runtime paths、DB bootstrap 和 source profile。
 - `literature_profiles.json` 加载、classification 结构校验、有效 profile 选择、rubric resolution 和 SQLite snapshot。
-- Line numbering over `source_documents.normalized_source`。
+- 标准化正文按 `splitlines()` 从 1 开始编号。
 - Classification 与 plan payload schema 校验。
 
 LLM/agent owns:
@@ -104,7 +104,7 @@ Normalization behavior:
 ```bash
 python scripts/run_analysis.py persist_literature_classification \
   --db-path "<db_path>" \
-  --payload-file classification.json
+  --payload-file "<tmp_dir>/classification.json"
 ```
 
 ```json
@@ -214,7 +214,7 @@ Hard constraints:
 - 非空 `source_identity.identifier` 必须是有效 DOI/arXiv；证据行必须在 `normalized_source` 范围内、位于 `references_scope` 之外，且 `evidence_quote` 同时出现在该行范围并包含该标识符。
 - `literature_matching_metadata` 必须显式出现；不得省略或留到 finalization 临时补写。
 
-成功返回 stored outline、两个 scope、source identity、matching metadata 和 `next_action=persist_digest`。
+成功返回大纲节点数 `stored_outline_nodes`、两个 scope、source identity、matching metadata 和 `next_action=persist_digest`。
 
 ## Scope Decision Rules
 

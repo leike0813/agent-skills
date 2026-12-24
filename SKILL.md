@@ -30,7 +30,7 @@ stdout 只能输出一个 JSON 对象，不得夹杂解释文本、日志或多�
 1. 先读本 `SKILL.md`，不要一开始读取整个 `references/` 目录。
 2. 只从 prompt payload 读取 `source_path`、`language`、可选 `score_only` 与可选 `identifier`。`score_only` 未提供时为 `false`；`identifier` 只用于精确查询公开引文 API。
 3. 调用任何脚本前，先在当前 shell 执行 `pwd` 取得工作目录。所有动作都通过 `scripts/run_analysis.py` 执行。
-4. SQLite 是过程真源。语义结果必须通过阶段 payload 写入 runtime DB，不能手写 SQLite 表伪造完成。
+4. 按下文「SQLite SSOT」读取正文和范围，按「中间文件写入」准备所有阶段的文件。语义结果只能通过阶段 payload 写入 runtime DB。
 5. `init_runtime` 合并路径确认、DB/template 初始化、profile catalogue 快照和 source normalization，是唯一没有 agent 语义 payload 的阶段。
 6. 正常路径固定为：classification -> `persist_analysis_plan` -> `persist_digest` -> `persist_literature_score` -> references -> citation -> finalize。`score_only=true` 时，classification 成功后直接评分。
 7. 每次中断、恢复或不确定下一步时先运行 `status`；以 stdout 的 `next_action` 为唯一阶段依据。
@@ -55,7 +55,7 @@ Reference core review、Reference Metadata Evidence Review、citation semantic r
 
 Subagent 职责：
 
-- 只处理分配给自己的 batch，只返回 batch draft JSON。
+- 只处理自己的 batch，按「中间文件写入」写到 `suggested_draft_output_path` 并返回路径。无法写文件时返回该批 draft JSON。
 - 不写 DB，不运行 runtime command，不提交 payload，不生成 final artifacts。
 - 不改 `reference_key` / `citation_work_key` 等 stable keys。
 - 不填 `raw`、`confidence`、`ref_index`、mentions、timeline bucket、`report_md` 等内部审计或 renderer 字段。
@@ -63,7 +63,7 @@ Subagent 职责：
 
 Citation timeline bucket membership、全局 `summary`、最终 report 和 artifact 渲染由 runtime 或主 agent 负责。
 
-Runtime batch files are written under `.literature_analysis_tmp/agent_work/`. Each batch contains at most 10 items, the package subset, allowed enum subset, prompt, return shape, forbidden fields, merge notes, and `suggested_draft_output_path`.
+Runtime batch files are written under `<tmp_dir>/agent_work/`. Each batch contains at most 10 items, the package subset, allowed enum subset, prompt, return shape, forbidden fields, merge notes, and `suggested_draft_output_path`.
 
 Mandatory delegation points:
 
@@ -121,8 +121,33 @@ Allowed reasons to skip a delegation point are limited to: no subagent capabilit
 - 重分类会失效旧 plan、digest、score、references、citation、artifact registry 和下游 receipts，并按 `score_only` 回到 plan 或 scoring。
 - 重新初始化/re-normalize 会使旧 classification 和全部依赖结果失效。
 - 后续阶段只读取 DB 已固化的 runtime inputs、normalized source、classification/profile/rubric、outline、scope、reference/citation workset 和模板路径。
-- payload 文件必须是 UTF-8 JSON，并通过 `--payload-file` 传入。JSON 语法无效时 runtime 返回 `payload_json_invalid`，不猜测修复。
 - `persist_digest` 不重传 `source_path`；`persist_references` 不重传 `references_scope`；`persist_citation_analysis` 不重传 `citation_scope`；`finalize_outputs` 不接受业务 payload 或路径覆盖。
+
+优先使用 `status`、阶段返回值及其指向的文件。需要正文或恢复时核对范围，用以下 Python 片段只读访问当前 run。两个参数依次为本 skill 的 `scripts` 目录和 runtime 返回的 `db_path`。
+
+```python
+import sqlite3, sys
+from pathlib import Path
+
+sys.path.insert(0, sys.argv[1])
+from analysis_runtime import runtime_db
+
+db = sqlite3.connect(Path(sys.argv[2]).resolve().as_uri() + "?mode=ro", uri=True)
+db.row_factory = sqlite3.Row
+doc = runtime_db.fetch_source_document(db, "normalized_source")
+if doc:
+    for number, line in enumerate(doc["content"].splitlines(), 1):
+        print(number, line)
+```
+
+`normalized_source` 是 `source_documents` 的 `doc_key` 值。按需限定打印行段，保留从 1 开始的原行号。plan 成功后优先用返回的两个范围，复查时调用 `runtime_db.fetch_section_scope(db, key)` 读取 `line_start` 和 `line_end`（含首尾）。`key` 是 `section_scopes` 的 `scope_key` 值，取 `references_scope` 或 `citation_scope`。缺少预期记录时检查 `status`，不要猜列名。
+
+## 中间文件写入
+
+- 所有阶段的 JSON、Markdown、评分草稿、批次及合并结果优先用环境的文件写入工具保存为 UTF-8（无 BOM）。沿用 runtime 指定的草稿路径，其他中间文件放在 `tmp_dir`（`db_path` 的父目录），与公开产物分开。
+- Shell 主要用于调用脚本、传路径和少量参数。不要将大段内容嵌入命令行、内联脚本、here-string 或 heredoc。
+- 缺少文件写入工具时，优先通过独立的 stdin 流写入。仅能逐条命令写入时，将 UTF-8 字节分成有界小块（如每块 1 KiB），逐块独立 Base64 编码，每条短命令解码一块，按序追加到新的临时文件。中断后从新文件重写，避免重复追加。
+- 合并或提交前回读完整文件，检查首尾、条目覆盖及阶段契约。解析整个文件以检查 JSON 语法，核对必填字段、稳定键和锁定字段。仅将校验后的 JSON 路径通过 `--payload-file` 传入；遇到 `payload_json_invalid` 时修正文件再提交。
 
 ## Runtime 调用方式
 
@@ -201,7 +226,7 @@ payload 固定为：
 ```bash
 python scripts/run_analysis.py persist_literature_classification \
   --db-path "<db_path>" \
-  --payload-file classification.json
+  --payload-file "<tmp_dir>/classification.json"
 ```
 
 成功返回 effective `literature_classification`、四个 `digest_sections`、`rubric_id` 和 `next_action`。normal mode 进入 `persist_analysis_plan`，score-only 进入 `persist_literature_score`。未知 profile、缺字段或无效 enum 返回 `classification_invalid`，不得继续。
@@ -264,7 +289,7 @@ python scripts/run_analysis.py init_runtime \
 
 ### 2. `persist_literature_classification`
 
-读取 normal source 与 `status` 返回的 `profile_choices`，按上方固定 payload 分类。
+按「SQLite SSOT」读取标准化正文，结合 `status` 返回的 `profile_choices`，按上方固定 payload 分类。
 
 成功返回 effective classification、`digest_sections`、`rubric_id` 和下一动作。相同 classification 与 profile 定义重复提交保持现有下游状态；改变分类会失效依赖结果。
 
@@ -275,7 +300,7 @@ python scripts/run_analysis.py init_runtime \
 ```bash
 python scripts/run_analysis.py persist_analysis_plan \
   --db-path "<db_path>" \
-  --payload-file plan.json
+  --payload-file "<tmp_dir>/plan.json"
 ```
 
 必须 payload：
@@ -290,12 +315,12 @@ python scripts/run_analysis.py persist_analysis_plan \
 
 ### 4. `persist_digest`
 
-classification 后的 normal mode，读取 DB 中 normalized source、outline、selected profile 与 runtime 返回的 `digest_sections[*].prompt`。
+正常模式下，结合标准化正文、已提交的大纲和 `status` 返回的分类与 `digest_sections[*].prompt` 撰写摘要。
 
 ```bash
 python scripts/run_analysis.py persist_digest \
   --db-path "<db_path>" \
-  --payload-file digest.json
+  --payload-file "<tmp_dir>/digest.json"
 ```
 
 最小 payload：
@@ -367,12 +392,12 @@ python scripts/run_analysis.py persist_references --db-path "<db_path>"
 ```bash
 python scripts/run_analysis.py persist_references \
   --db-path "<db_path>" \
-  --payload-file references.json
+  --payload-file "<tmp_dir>/references_core.json"
 ```
 
 - core payload 使用 `reference_reviews[]`，每项保持 `reference_key`，`selected_parse_pattern` 取自允许集合，并填写 `authors`、`title`、`publication_year` 与可选 `review_notes`。
 - core review 不提交 `metadata`、`raw`、`confidence`、`ref_index` 等 runtime 字段。
-- 边界不稳定时先按 `split_review_packages` 提交 `split_reviews[]`；修正文本必须保留原始 tokens、语言与标识符。
+- 边界不稳定时先从 `split_review_packages_path` 读取 `split_review_packages`，提交 `split_reviews[]`；修正文本必须保留原始 tokens、语言与标识符。
 - 遇到 `reference_quality_hard_block` 时按 `quality_directives.repair_kind` 恢复。`split_reviews` 先重新 prepare 并提交当前 `review_generation_id` 和修正后的拆分，再读取新批次。`reference_reviews` 在当前批次修正题录后重交。
 - core 成功后使用 `metadata_evidence_reviews[]`，status 只能是 `fields_extracted`、`existing_fields_confirmed`、`no_local_evidence`，只填写本地可见的 canonical metadata。
 - author 边界保持完整，title 使用原文文字系统，不得 placeholder、翻译或补造。
@@ -386,14 +411,14 @@ Prepare：
 python scripts/run_analysis.py persist_citation_analysis --db-path "<db_path>"
 ```
 
-读取 `citation_batch_paths`、`citation_work_packages`、scope、allowed payload shape 与 merge contract。只消费 runtime 已 mapping 的 workset，不重新做 mention-reference join。
+按 `citation_batch_paths` 读取各批次的 `citation_work_packages`，结合 prepare 返回的 allowed payload shape 与 merge contract。只消费 runtime 已 mapping 的 workset，不重新做 mention-reference join。
 
 Submit：
 
 ```bash
 python scripts/run_analysis.py persist_citation_analysis \
   --db-path "<db_path>" \
-  --payload-file citation.json
+  --payload-file "<tmp_dir>/citation.json"
 ```
 
 payload 可含 `citation_semantic_reviews[]`、`timeline_summaries` 和全局 `summary`。阶段采用 tolerant best-effort：未提交的 known key 不生成占位语义，缺段或空 summary 合法；unknown keys、forbidden internal fields 和非法 JSON 仍失败。

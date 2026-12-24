@@ -10,14 +10,13 @@ Prepare:
 python scripts/run_analysis.py persist_citation_analysis --db-path "<db_path>"
 ```
 
-Prepare 只读取：
+Prepare 由 runtime 从当前 DB 读取以下数据并预处理 citation mentions：
 
-- `section_scopes.citation_scope`
-- `source_documents.normalized_source`
+- plan 保存的 `citation_scope`
+- 标准化正文（见 SKILL.md「SQLite SSOT」）
 - persisted `reference_items`
-- citation mention deterministic preprocess result
 
-Prepare stdout 只输出摘要、路径和小型契约；大型 citation work packages 写入 `.literature_analysis_tmp/agent_work/citation_semantic/` 下的 manifest / batch JSON 文件。Prepare 输出：
+Prepare stdout 只输出摘要、路径和小型契约；大型 citation work packages 写入 `<tmp_dir>/agent_work/citation_semantic/` 下的 manifest / batch JSON 文件。Prepare 输出：
 
 - `citation_semantic_review_manifest_path`
 - `citation_batch_paths`
@@ -37,7 +36,7 @@ Prepare stdout 只输出摘要、路径和小型契约；大型 citation work pa
 Submit:
 
 ```bash
-python scripts/run_analysis.py persist_citation_analysis --db-path "<db_path>" --payload-file citation.json
+python scripts/run_analysis.py persist_citation_analysis --db-path "<db_path>" --payload-file "<tmp_dir>/citation.json"
 ```
 
 Submit payload:
@@ -124,7 +123,7 @@ Use only citation_work_packages in that batch file.
 Return JSON with citation_semantic_reviews[] only.
 Each review must include citation_work_key and may include topic, usage, role_in_context, keywords, summary, and optional key_reference_reason when stable.
 Do not include internal indexes, mention arrays, renderer categories, timeline buckets, timeline_summaries, global summary, or report markdown.
-If file writing is available, write the draft to suggested_draft_output_path and return that path.
+Follow the batch subagent_prompt for writing and checking the draft at suggested_draft_output_path.
 Do not write DB, run runtime commands, submit payloads, modify citation_work_key, or generate final artifacts.
 ```
 

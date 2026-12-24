@@ -7,6 +7,11 @@ from typing import Any
 
 BATCH_MAX_ITEMS = 10
 AGENT_WORK_DIRNAME = "agent_work"
+DRAFT_OUTPUT_GUIDANCE = (
+    "Prefer a file tool to write UTF-8 JSON to suggested_draft_output_path. "
+    "If only shell writing is available, use bounded chunks, never a large inline command. "
+    "Reopen and check the complete batch JSON before returning its path. If writing is unavailable, return JSON."
+)
 
 
 def write_json(path: Path, payload: dict[str, Any]) -> Path:

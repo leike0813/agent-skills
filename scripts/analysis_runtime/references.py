@@ -63,7 +63,7 @@ def _reference_core_prompt() -> str:
         "Use only the reference_review_packages and allowed_parse_patterns_by_reference_key in that file. "
         "Each review must include reference_key, selected_parse_pattern, authors, title, publication_year, and review_notes. "
         "Keep reference_key unchanged. Do not include metadata, raw, confidence, ref_index, selected_pattern, database fields, renderer fields, or entries outside this batch. "
-        "If file writing is available, write the draft to suggested_draft_output_path and return that path. "
+        f"{agent_work.DRAFT_OUTPUT_GUIDANCE} "
         "Do not write DB, run runtime commands, submit payloads, or generate final artifacts."
     )
 
@@ -130,7 +130,7 @@ def _metadata_prompt() -> str:
         "Only include metadata for status=fields_extracted. If information is not visible in locked_reference, existing_metadata, or metadata_context_text, use no_local_evidence. "
         "For each added field, evidence_note must name the batch JSON field that supports it. "
         "Do not modify locked reference fields, stable keys, selected_parse_pattern, raw text, confidence, or include ref_index. "
-        "If file writing is available, write the draft to suggested_draft_output_path and return that path. "
+        f"{agent_work.DRAFT_OUTPUT_GUIDANCE} "
         "Do not write DB, run runtime commands, submit payloads, or generate final artifacts."
     )
 
